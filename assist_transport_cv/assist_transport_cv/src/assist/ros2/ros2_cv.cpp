@@ -1,11 +1,10 @@
 #include <rclcpp/rclcpp.hpp>
-#include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <opencv2/opencv.hpp>
 #include <cv_bridge/cv_bridge.h>
 #include <image_transport/image_transport.hpp>
 #include <sensor_msgs/msg/image.hpp>
-#include <ros2/ros2plugin/data/Ros2Factory.h>
-#include <ros2/opencvplugin/data/ProjectionTypes.h>
+#include <assist/ros2/Ros2Factory.h>
+#include <assist/opencv/data/ProjectionTypes.h>
 
 namespace cv {
 
@@ -13,78 +12,76 @@ namespace cv {
     inline std::istream& operator >> ( std::istream& in, cv::Mat & /*v*/ ) { return in; }
 }
 
-namespace ros2::transport
+namespace assist::ros2::transport {
+
+template<>
+void fromRos2(cv::Mat &img, const sensor_msgs::msg::Image &msg)
 {
+    cv_bridge::CvImagePtr cv_ptr;
+    try
+    {
+        cv_ptr = cv_bridge::toCvCopy(msg);
+    } catch (cv_bridge::Exception &e)
+    {
+        std::cerr << "cv_bridge exception: " << e.what() << std::endl;
+    }
+    img = cv_ptr->image;
+}
 
 
-	template<>
-	void fromRos2(cv::Mat &img, const sensor_msgs::msg::Image &msg)
-	{
-		cv_bridge::CvImagePtr cv_ptr;
-		try
-		{
-			cv_ptr = cv_bridge::toCvCopy(msg);
-		} catch (cv_bridge::Exception &e)
-		{
-			std::cerr << "cv_bridge exception: " << e.what() << std::endl;
-		}
-		img = cv_ptr->image;
-	}
-
-
-	template<>
-	void toRos2(const cv::Mat &img, sensor_msgs::msg::Image &msg)
-	{
-		if (img.empty()) return;
+template<>
+void toRos2(const cv::Mat &img, sensor_msgs::msg::Image &msg)
+{
+    if (img.empty()) return;
 
 //    static unsigned framid=0;
 //    rclcpp::Clock clock;
 //    msg.header.frame_id=framid++;
 //    msg.header.stamp = clock.now();
 
-		cv::Mat imgRGB;
-		if (img.channels() == 1)
-			cv::cvtColor(img, imgRGB, cv::COLOR_GRAY2RGB);
-		else if (img.channels() == 3)
-			imgRGB = img;
-		else if (img.channels() == 4)
-			cv::cvtColor(img, imgRGB, cv::COLOR_RGBA2RGB);
+    cv::Mat imgRGB;
+    if (img.channels() == 1)
+        cv::cvtColor(img, imgRGB, cv::COLOR_GRAY2RGB);
+    else if (img.channels() == 3)
+        imgRGB = img;
+    else if (img.channels() == 4)
+        cv::cvtColor(img, imgRGB, cv::COLOR_RGBA2RGB);
 
-		cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
+    cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
 
-		img_bridge.toImageMsg(msg);
-	}
+    img_bridge.toImageMsg(msg);
+}
 
-	template<>
-	void fromRos2(ros2::opencvplugin::ProjectionMatrixData &projMat, const sensor_msgs::msg::CameraInfo &msg)
-	{
-		ros2::Mat3x4 P;
-		for (unsigned i = 0; i < 3; i++)
-		{
-			for (unsigned j = 0; j < 4; j++)
-			{
-				P[i][j] = msg.p[i * 4 + j];
-			}
-		}
-		projMat = ros2::opencvplugin::ProjectionMatrixData(P);
-	}
+template<>
+void fromRos2(assist::opencv::ProjectionMatrixData &projMat, const sensor_msgs::msg::CameraInfo &msg)
+{
+    assist::Mat3x4 P;
+    for (unsigned i = 0; i < 3; i++)
+    {
+        for (unsigned j = 0; j < 4; j++)
+        {
+            P[i][j] = msg.p[i * 4 + j];
+        }
+    }
+    projMat = assist::opencv::ProjectionMatrixData(P);
+}
 
-	template<>
-	void toRos2(const ros2::opencvplugin::ProjectionMatrixData &projMat, sensor_msgs::msg::CameraInfo &msg)
-	{
-		for (unsigned i = 0; i < 3; i++)
-		{
-			for (unsigned j = 0; j < 4; j++)
-			{
-				msg.p[i * 4 + j] = projMat.getMatrix()[i][j];
-			}
-		}
+template<>
+void toRos2(const assist::opencv::ProjectionMatrixData &projMat, sensor_msgs::msg::CameraInfo &msg)
+{
+    for (unsigned i = 0; i < 3; i++)
+    {
+        for (unsigned j = 0; j < 4; j++)
+        {
+            msg.p[i * 4 + j] = projMat.getMatrix()[i][j];
+        }
+    }
 
-	}
+}
 
-	int regClassCVRos2 = ros2plugin::FactoryRos2::RegisterClass()
-			.add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
-			.add<ros2::opencvplugin::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
+int regClassCVRos2 = assist::ros2::FactoryRos2::RegisterClass()
+.add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
+.add<assist::opencv::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
 
 
 }

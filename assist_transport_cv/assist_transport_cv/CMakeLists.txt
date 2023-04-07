@@ -16,7 +16,6 @@ set(required_dependencies
     "std_msgs"
     "image_transport"
     "assist_ros2plugin"
-    "assist_transport_cv_msgs"
 )
 
 file(GLOB_RECURSE HEADER_FILES
@@ -31,9 +30,10 @@ file(GLOB_RECURSE SOURCE_FILES
 ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 
 find_package(assist_core REQUIRED)
+find_package(assist_cv REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
-target_link_libraries(${PROJECT_NAME} assist_core)
+target_link_libraries(${PROJECT_NAME} assist_core assist_cv)
                       
 ament_target_dependencies(${PROJECT_NAME} ${required_dependencies})
 
