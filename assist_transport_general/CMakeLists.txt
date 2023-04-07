@@ -1,0 +1,3 @@
+add_ros2_plugin(network/assist_transport/assist_transport_general/assist_transport_general_msgs)
+add_ros2_plugin(network/assist_transport/assist_transport_general/assist_transport_general)
+
