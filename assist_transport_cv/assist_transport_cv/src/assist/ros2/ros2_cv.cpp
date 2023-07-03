@@ -4,7 +4,7 @@
 #include <image_transport/image_transport.hpp>
 #include <sensor_msgs/msg/image.hpp>
 #include <assist/ros2/Ros2Factory.h>
-#include <assist/opencv/data/ProjectionTypes.h>
+#include <assist/image/data/ProjectionTypes.h>
 
 namespace cv {
 
@@ -53,7 +53,7 @@ void toRos2(const cv::Mat &img, sensor_msgs::msg::Image &msg)
 }
 
 template<>
-void fromRos2(assist::opencv::ProjectionMatrixData &projMat, const sensor_msgs::msg::CameraInfo &msg)
+void fromRos2(assist::image::ProjectionMatrixData &projMat, const sensor_msgs::msg::CameraInfo &msg)
 {
     assist::Mat3x4 P;
     for (unsigned i = 0; i < 3; i++)
@@ -63,11 +63,11 @@ void fromRos2(assist::opencv::ProjectionMatrixData &projMat, const sensor_msgs::
             P[i][j] = msg.p[i * 4 + j];
         }
     }
-    projMat = assist::opencv::ProjectionMatrixData(P);
+    projMat = assist::image::ProjectionMatrixData(P);
 }
 
 template<>
-void toRos2(const assist::opencv::ProjectionMatrixData &projMat, sensor_msgs::msg::CameraInfo &msg)
+void toRos2(const assist::image::ProjectionMatrixData &projMat, sensor_msgs::msg::CameraInfo &msg)
 {
     for (unsigned i = 0; i < 3; i++)
     {
@@ -81,7 +81,7 @@ void toRos2(const assist::opencv::ProjectionMatrixData &projMat, sensor_msgs::ms
 
 int regClassCVRos2 = assist::ros2::FactoryRos2::RegisterClass()
 .add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
-.add<assist::opencv::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
+.add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
 
 
 }
