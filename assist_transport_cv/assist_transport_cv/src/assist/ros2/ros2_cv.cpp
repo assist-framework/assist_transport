@@ -3,7 +3,8 @@
 #include <cv_bridge/cv_bridge.h>
 #include <image_transport/image_transport.hpp>
 #include <sensor_msgs/msg/image.hpp>
-#include <assist/ros2/Ros2Factory.h>
+#include <assist/ros2/Ros2Transport.h>
+#include <assist/core/factory/TypeConvFactory.h>
 #include <assist/image/data/ProjectionTypes.h>
 
 namespace cv {
@@ -79,7 +80,7 @@ void toRos2(const assist::image::ProjectionMatrixData &projMat, sensor_msgs::msg
 
 }
 
-int regClassCVRos2 = assist::ros2::FactoryRos2::RegisterClass()
+int regClassCVRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
 .add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
 

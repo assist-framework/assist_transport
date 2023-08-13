@@ -1,7 +1,6 @@
-#include <assist/ros2/Ros2Factory.h>
 #include <assist/ros2/Ros2ServiceFactory.h>
 #include <assist/ros2/Ros2Transport.h>
-#include <assist/core/factory/TypeConvFactory.h>
+
 
 #include <std_msgs/msg/int32.hpp>
 #include <std_msgs/msg/int32_multi_array.hpp>
@@ -71,31 +70,33 @@ void toRos2(const int & d,assist_transport_general_msgs::srv::Int::Response & ms
 
 
 
-int regClassBasicTypesRos2 = assist::ros2::FactoryRos2::RegisterClass()
+int regClassBasicTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<int,std_msgs::msg::Int32>("std_msgs/msg/Int32")
 .add<unsigned,std_msgs::msg::UInt32>("std_msgs/msg/UInt32")
 .add<double,std_msgs::msg::Float64>("std_msgs/msg/Float64")
 .add<std::string, std_msgs::msg::String>("std_msgs/msg/String")
 .add<bool,std_msgs::msg::Bool>("std_msgs/msg/Bool");
 
-
-int regClassBasicTypesRos2_service = assist::ros2::FactoryServiceRos2::RegisterClass()
-.add<int,assist_transport_general_msgs::srv::Int>("assist_transport_general_msgs/srv/Int32");
-
-
-
-int reg_ros2 = core::TypeConvFactory::RegisterConversion("Ros2 general")
-.add<int,AssistPublisher>([](const int * in,AssistPublisher * out) {
-    std_msgs::msg::Int32 & msg = out->getMessage<std_msgs::msg::Int32>();
-    msg.data = *in;
-})
-
-.add<AssistSuscriber,int>([](const AssistSuscriber * in,int * out) {
-    const std_msgs::msg::Int32 & msg = in->getMessage<std_msgs::msg::Int32>();
-    *out = msg.data;
-})
-
+int regClassServiceRos2 = assist::ros2::transport::FactoryServiceRos2::RegisterClass()
+.add<int,assist_transport_general_msgs::srv::Int>("assist_transport_general_msgs::srv::Int")
 ;
+
+//int regClassBasicTypesRos2_service = assist::ros2::FactoryServiceRos2::RegisterClass()
+//.add<int,assist_transport_general_msgs::srv::Int>("assist_transport_general_msgs/srv/Int32");
+
+
+//int reg_ros2 = core::TypeConvFactory::RegisterConversion("Ros2 general")
+//.add<int,AssistPublisher>([](const int * in,AssistPublisher * out) {
+//    std_msgs::msg::Int32 & msg = out->getMessage<std_msgs::msg::Int32>();
+//    msg.data = *in;
+//})
+
+//.add<AssistSuscriber,int>([](const AssistSuscriber * in,int * out) {
+//    const std_msgs::msg::Int32 & msg = in->getMessage<std_msgs::msg::Int32>();
+//    *out = msg.data;
+//})
+
+//;
 
 
 }

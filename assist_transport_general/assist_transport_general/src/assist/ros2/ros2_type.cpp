@@ -1,4 +1,3 @@
-#include <assist/ros2/Ros2Factory.h>
 #include <std_msgs/msg/int32.hpp>
 #include <std_msgs/msg/int32_multi_array.hpp>
 #include <std_msgs/msg/u_int32.hpp>
@@ -17,6 +16,8 @@
 #include <sensor_msgs//msg/joint_state.hpp>
 #include <assist/core/type/Vec.h>
 #include <assist/core/type/RigidTypes.h>
+#include <assist/ros2/Ros2Transport.h>
+#include <assist/core/factory/TypeConvFactory.h>
 
 namespace assist::ros2::transport {
 
@@ -82,7 +83,7 @@ void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::Pose & msg) {
 
 
 
-int regClassTypesRos2 = assist::ros2::FactoryRos2::RegisterClass()
+int regClassTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<Vec3d, geometry_msgs::msg::Point>("geometry_msgs/msg/Point")
 .add<Vec3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose")
 .add<Vec<6,double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
