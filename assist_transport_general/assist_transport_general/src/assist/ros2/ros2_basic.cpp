@@ -1,7 +1,3 @@
-#include <assist/ros2/Ros2ServiceFactory.h>
-#include <assist/ros2/Ros2Transport.h>
-
-
 #include <std_msgs/msg/int32.hpp>
 #include <std_msgs/msg/int32_multi_array.hpp>
 #include <std_msgs/msg/u_int32.hpp>
@@ -10,6 +6,7 @@
 #include <std_msgs/msg/string.hpp>
 #include <std_msgs/msg/bool.hpp>
 #include <assist_transport_general_msgs/srv/int.hpp>
+#include <assist/ros2/Ros2Transport.h>
 
 namespace assist::ros2::transport {
 
@@ -77,8 +74,8 @@ int regClassBasicTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass
 .add<std::string, std_msgs::msg::String>("std_msgs/msg/String")
 .add<bool,std_msgs::msg::Bool>("std_msgs/msg/Bool");
 
-int regClassServiceRos2 = assist::ros2::transport::FactoryServiceRos2::RegisterClass()
-.add<int,assist_transport_general_msgs::srv::Int>("assist_transport_general_msgs::srv::Int")
+int regClassServiceRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
+.add_service<int,assist_transport_general_msgs::srv::Int>("assist_transport_general_msgs::srv::Int")
 ;
 
 //int regClassBasicTypesRos2_service = assist::ros2::FactoryServiceRos2::RegisterClass()
