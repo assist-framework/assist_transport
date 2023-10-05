@@ -6,8 +6,6 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 
 include_directories(src/)
 
-
-
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_auto REQUIRED)
 find_package(builtin_interfaces REQUIRED)

@@ -7,6 +7,7 @@
 #include <std_msgs/msg/bool.hpp>
 #include <assist_transport_sofa_msgs/srv/int.hpp>
 #include <assist/ros2/Ros2Transport.h>
+#include <sensor_msgs/msg/point_cloud.hpp>
 
 //#include <assist/sofa/fromRos2Data.h>
 #include <assist/core/model/TaskPolicy.h>
@@ -15,7 +16,7 @@
 //#include <sofa/core/topology/BaseTopology.h>
 #include <assist/core/type/vector.h>
 #include <sofa/type/vector.h>
-
+#include <sofa/type/Vec.h>
 
 namespace assist::ros2::transport {
 
