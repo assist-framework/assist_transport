@@ -1,4 +1,5 @@
 add_ros2_plugin(network/assist_transport/assist_transport_general)
 add_ros2_plugin(network/assist_transport/assist_transport_cv)
 add_ros2_plugin(network/assist_transport/assist_transport_eigen)
+#add_ros2_plugin(network/assist_transport/assist_transport_sofa)
 
