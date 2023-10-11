@@ -63,7 +63,12 @@ typedef sofa::defaulttype::RigidDeriv<3,double> RigidDeriv3d;
 typedef core::Rigid<3,double> Rigid3dTypes;
 template<>
 void fromRos2(RigidDeriv3d & rigid, const geometry_msgs::msg::Pose & msg) {
-
+    //not sure about the orientation since msg.orientation is a quaternion and RigidDeriv orientation
+    //is a vec3, but it was handled like this previously
+    sofa::type::Vec3 center(msg.position.x, msg.position.y, msg.position.z);
+    sofa::type::Vec3 orientation(msg.orientation.x, msg.orientation.y, msg.orientation.z);
+    rigid.getVCenter() = center;
+    rigid.getVOrientation() = orientation;
 }
 
 template<>
