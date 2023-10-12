@@ -14,6 +14,7 @@
 #include <geometry_msgs/msg/wrench_stamped.hpp>
 #include <sensor_msgs/msg/camera_info.hpp>
 #include <sensor_msgs//msg/joint_state.hpp>
+#include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <assist/core/type/Vec.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/ros2/Ros2Transport.h>
@@ -51,12 +52,21 @@ void toRos2(const Vec3d & d, geometry_msgs::msg::Pose & msg) {
 }
 
 template<>
-void toRos2(const Vec<6,double> & vec, sensor_msgs::msg::JointState & msg) {
-    msg.position.resize(6);
+void fromRos2(Vec<6,double> & vec, const sensor_msgs::msg::JointState & msg) {
+    sensor_msgs::msg::JointState msg_tmp = msg; //needed to resize, crashing otherwise, how to do cleaner?
+    msg_tmp.position.resize(6);
     for (unsigned i=0;i<6;i++) {
-        msg.position[i] = vec[i];
+        vec[i] = msg_tmp.position[i];//msg.position[i];
     }
 }
+
+//template<>
+//void toRos2(const Vec<6,double> & vec, sensor_msgs::msg::JointState & msg) {
+//    msg.position.resize(6);
+//    for (unsigned i=0;i<6;i++) {
+//        msg.position[i] = vec[i];
+//    }
+//}
 
 
 template<>
@@ -80,6 +90,13 @@ void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::Pose & msg) {
     msg.orientation.set__w(rigid.getOrientation().at(3));
 }
 
+template<>
+void toRos2(const Vec<6,double> & vec, trajectory_msgs::msg::JointTrajectory & msg) {
+    trajectory_msgs::msg::JointTrajectoryPoint point;
+    for (unsigned i=0;i<6;i++) {
+        point.positions[i] = vec[i];
+    }
+}
 
 
 
@@ -87,6 +104,7 @@ int regClassTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<Vec3d, geometry_msgs::msg::Point>("geometry_msgs/msg/Point")
 .add<Vec3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose")
 .add<Vec<6,double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
+//.add<Vec<6,double>, trajectory_msgs::msg::JointTrajectory>("trajectory_msgs/msg/JointTrajectory")
 .add<Rigid3dTypes, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_Rigid3d")
 ;
 
