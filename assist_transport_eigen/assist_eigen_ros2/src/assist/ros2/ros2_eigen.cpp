@@ -15,7 +15,7 @@ namespace assist::ros2::transport
 
 
 template<>
-void fromRos2(Eigen::VectorXd &vector, const std_msgs::msg::Float32MultiArray &msg)
+void fromRos2(Eigen::VectorXd &vector, const std_msgs::msg::Float64MultiArray &msg)
 {
 	vector.resize(msg.data.size());
 	for(unsigned i =0; i<vector.size(); ++i)
@@ -26,7 +26,7 @@ void fromRos2(Eigen::VectorXd &vector, const std_msgs::msg::Float32MultiArray &m
 
 
 template<>
-void toRos2(const Eigen::VectorXd  &vector, std_msgs::msg::Float32MultiArray &msg)
+void toRos2(const Eigen::VectorXd  &vector, std_msgs::msg::Float64MultiArray &msg)
 {
 	msg.data.resize(vector.size());
 	for(unsigned i =0; i<vector.size(); ++i)
@@ -39,7 +39,7 @@ void toRos2(const Eigen::VectorXd  &vector, std_msgs::msg::Float32MultiArray &ms
 
 
 int regClassEigenRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
-	.add<Eigen::VectorXd, std_msgs::msg::Float32MultiArray>("Eigen::VectorXd");
+    .add<Eigen::VectorXd, std_msgs::msg::Float64MultiArray>("Eigen::VectorXd");
 
 
 

@@ -103,7 +103,7 @@ void toRos2(const Vec<6,double> & vec, trajectory_msgs::msg::JointTrajectory & m
 int regClassTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<Vec3d, geometry_msgs::msg::Point>("geometry_msgs/msg/Point")
 .add<Vec3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose")
-.add<Vec<6,double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
+//.add<Vec<6,double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
 //.add<Vec<6,double>, trajectory_msgs::msg::JointTrajectory>("trajectory_msgs/msg/JointTrajectory")
 .add<Rigid3dTypes, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_Rigid3d")
 ;

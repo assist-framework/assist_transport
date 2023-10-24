@@ -22,6 +22,7 @@
 #include <sofa/type/vector.h>
 #include <sofa/type/Vec.h>
 #include <sofa/type/Quat.h>
+#include <sofa/gpu/cuda/CudaTypes.h>
 
 namespace assist::ros2::transport {
 
@@ -49,6 +50,25 @@ void fromRos2(sofa::type::vector<sofa::type::Vec3> & d, const sensor_msgs::msg::
 
 template<>
 void toRos2(const sofa::type::vector<sofa::type::Vec3> & d, sensor_msgs::msg::PointCloud & msg) {
+    msg.points.clear();
+    for (unsigned i = 0; i < d.size(); i++)
+    {
+        sensor_msgs::msg::PointCloud::_points_type::value_type P;
+        P.set__x(d[i][0] ).set__y(d[i][1] ).set__z(d[i][2] );
+        msg.points.push_back(P);
+    }
+}
+
+//Vec3 cuda vectors
+template<>
+void fromRos2(sofa::gpu::cuda::CudaVector<sofa::type::Vec3f> & d, const sensor_msgs::msg::PointCloud & msg) {
+    d.resize(msg.points.size());
+    for (unsigned i = 0; i < msg.points.size(); i++)
+        d[i] = sofa::type::Vec3f(msg.points[i].x, msg.points[i].y, msg.points[i].z) ;
+}
+
+template<>
+void toRos2(const sofa::gpu::cuda::CudaVector<sofa::type::Vec3f> & d, sensor_msgs::msg::PointCloud & msg) {
     msg.points.clear();
     for (unsigned i = 0; i < d.size(); i++)
     {
@@ -177,6 +197,7 @@ int regClassSofaRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<sofa::type::vector<RigidDeriv3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/PoseArray")
 .add<RigidCoord3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidCoord3d")
 .add<sofa::type::vector<RigidCoord3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/Pose_RigidCoord3d_Array")
+.add<sofa::gpu::cuda::CudaVector<sofa::type::Vec3f>, sensor_msgs::msg::PointCloud>("sensor_msgs/msg/PointCloud")
 
 ;
 }

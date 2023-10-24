@@ -94,6 +94,14 @@ void toRos2(const std::vector<unsigned> & d_flow, std_msgs::msg::Int32MultiArray
     }
 }
 
+template<>
+void toRos2(const Vec<6,double> & vec, std_msgs::msg::Float64MultiArray & d_ros) {
+    d_ros.data.clear();
+    for (unsigned i=0;i<6;i++){
+        d_ros.data.push_back(vec[i]);
+    }
+}
+
 
 //template<>
 //void fromRos2(core::vector<Vec3d> & d,const geometry_msgs::msg::PoseArray & msg) {
@@ -144,6 +152,7 @@ int regClassVectorRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<std::vector<double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
 .add<std::vector<Index>, std_msgs::msg::Int32MultiArray>("std_msgs/msg/Int32MultiArray")
 .add<std::vector<unsigned>, std_msgs::msg::Int32MultiArray>("std_msgs/msg/Int32MultiArray")
+//.add<Vec<6,double>, std_msgs::msg::Float64MultiArray>("std_msgs/msg/Float64MultiArray")
 
 ;
 
