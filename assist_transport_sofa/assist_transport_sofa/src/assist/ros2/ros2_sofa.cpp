@@ -147,6 +147,7 @@ void toRos2(const RigidCoord3d & rigid, geometry_msgs::msg::Pose & msg) {
 
 //RigidCoord vectors
 
+template<>
 void fromRos2(sofa::type::vector<RigidCoord3d> & d, const geometry_msgs::msg::PoseArray & msg) {
     d.clear();
     for (unsigned i = 0; i < msg.poses.size(); i++) {
@@ -154,6 +155,7 @@ void fromRos2(sofa::type::vector<RigidCoord3d> & d, const geometry_msgs::msg::Po
         d_element.getCenter() = sofa::type::Vec3(msg.poses[i].position.x,msg.poses[i].position.y,msg.poses[i].position.z);
         d_element.getOrientation() = sofa::type::Quat<double>(msg.poses[i].orientation.x, msg.poses[i].orientation.y,
                                           msg.poses[i].orientation.z, msg.poses[i].orientation.w);
+
         d.push_back(d_element);
     }
 }
