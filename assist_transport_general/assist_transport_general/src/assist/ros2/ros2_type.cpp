@@ -90,13 +90,13 @@ void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::Pose & msg) {
     msg.orientation.set__w(rigid.getOrientation().at(3));
 }
 
-template<>
-void toRos2(const Vec<6,double> & vec, trajectory_msgs::msg::JointTrajectory & msg) {
-    trajectory_msgs::msg::JointTrajectoryPoint point;
-    for (unsigned i=0;i<6;i++) {
-        point.positions[i] = vec[i];
-    }
-}
+//template<>
+//void toRos2(const Vec<6,double> & vec, trajectory_msgs::msg::JointTrajectory & msg) {
+//    trajectory_msgs::msg::JointTrajectoryPoint point;
+//    for (unsigned i=0;i<6;i++) {
+//        point.positions[i] = vec[i];
+//    }
+//}
 
 
 
