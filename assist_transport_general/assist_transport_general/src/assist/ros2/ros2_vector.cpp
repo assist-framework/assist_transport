@@ -145,9 +145,31 @@ void toRos2(const std::vector<Vec3d> & d,sensor_msgs::msg::PointCloud & msg) {
     }
 }
 
+template<>
+void fromRos2(std::vector<Vec2i> & d,const std_msgs::msg::Int32MultiArray & msg) {
+    if(msg.data.size()%2 == 0)
+    {
+        d.resize(msg.data.size()/2);
+        for (unsigned i = 0; i < msg.data.size()/2; i++)
+        d[i] = Vec2i(msg.data[2*i], msg.data[2*i+1]);
+    }
+
+}
+
+template<>
+void toRos2(const std::vector<Vec2i> & d,std_msgs::msg::Int32MultiArray & msg) {
+
+    msg.data.clear();
+    for (unsigned i = 0; i < d.size(); i++)
+    {
+        msg.data.push_back(d[i][0]);
+        msg.data.push_back(d[i][1]);
+    }
+}
 
 int regClassVectorRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>("sensor_msgs/msg/PointCloud")
+.add<std::vector<Vec2i>, std_msgs::msg::Int32MultiArray>("std_msgs::msg::Int32MultiArray")
 .add<std::vector<Rigid3dTypes>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/PoseArray")
 .add<std::vector<double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
 .add<std::vector<Index>, std_msgs::msg::Int32MultiArray>("std_msgs/msg/Int32MultiArray")
