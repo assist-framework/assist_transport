@@ -38,10 +38,8 @@ ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 find_package(assist_core REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
-find_package(Sofa.GUI REQUIRED)
 find_package(CUDA REQUIRED)
 find_package(SofaCUDA REQUIRED)
-find_package(ZLIB REQUIRED)
 
 # Not pretty
 cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
@@ -54,10 +52,8 @@ target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
     Sofa.Component.Collision.Detection.Algorithm
-    Sofa.GUI
     SofaCUDA
-    ZLIB::ZLIB
-    )
+)
 
 
 ament_target_dependencies(${PROJECT_NAME} ${required_dependencies})
