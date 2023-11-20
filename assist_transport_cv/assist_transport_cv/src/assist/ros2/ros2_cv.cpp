@@ -80,9 +80,24 @@ void toRos2(const assist::image::ProjectionMatrixData &projMat, sensor_msgs::msg
 
 }
 
+template<>
+void fromRos2(Vec2u & d,const sensor_msgs::msg::CameraInfo & msg) {
+    d[0] = msg.width;
+    d[1] = msg.height;
+
+}
+
+template<>
+void toRos2(const Vec2u & d,sensor_msgs::msg::CameraInfo & msg) {
+
+     msg.width = d[0];
+     msg.height = d[1];
+}
+
 int regClassCVRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
-.add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
+.add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo")
+.add<Vec2u, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
 
 
 }
