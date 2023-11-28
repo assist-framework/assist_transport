@@ -3,4 +3,5 @@ add_ros2_plugin(network/assist_transport/assist_transport_cv)
 add_ros2_plugin(network/assist_transport/assist_transport_eigen)
 add_ros2_plugin(network/assist_transport/assist_transport_sofa)
 add_ros2_plugin(network/assist_transport/assist_transport_cuda)
+add_ros2_plugin(network/assist_transport/assist_transport_robot)
 
