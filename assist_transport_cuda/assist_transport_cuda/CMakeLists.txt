@@ -38,6 +38,7 @@ ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 find_package(assist_core REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
+#find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
 # Not pretty
 cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
