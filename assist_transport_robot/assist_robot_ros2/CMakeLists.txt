@@ -13,7 +13,7 @@ find_package(rosidl_default_generators REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(assist_ros2plugin REQUIRED)
-find_package(assist_transport_general_msgs REQUIRED)
+find_package(assist_robot_msgs REQUIRED)
 
 
 set(required_dependencies
@@ -23,7 +23,7 @@ set(required_dependencies
     "geometry_msgs"
     "std_msgs"
     "assist_ros2plugin"
-    "assist_transport_general_msgs"
+    "assist_robot_msgs"
 )
 
 

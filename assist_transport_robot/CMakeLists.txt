@@ -1,1 +1,2 @@
 add_ros2_plugin(network/assist_transport/assist_transport_robot/assist_robot_ros2)
+add_ros2_plugin(network/assist_transport/assist_transport_robot/assist_robot_msgs)

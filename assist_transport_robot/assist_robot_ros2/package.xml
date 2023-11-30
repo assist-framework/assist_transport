@@ -13,7 +13,7 @@
     <depend>geometry_msgs</depend>
     <depend>image_transport</depend>
     <depend>assist_ros2plugin</depend>
-    <depend>assist_transport_general_msgs</depend>
+    <depend>assist_robot_msgs</depend>
 
     <export>
         <build_type>ament_cmake</build_type>
