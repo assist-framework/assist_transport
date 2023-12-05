@@ -148,24 +148,6 @@ void toRos2(const RigidCoord3d & rigid, geometry_msgs::msg::Pose & msg) {
 
 }
 
-//RigidCoord vectors from pose
-template<>
-void fromRos2(sofa::type::vector<RigidCoord3d> & d, const geometry_msgs::msg::Pose & msg) {
-    d.clear();
-    RigidCoord3d d_element ;
-    d_element.getCenter() = sofa::type::Vec3(msg.position.x,msg.position.y,msg.position.z);
-    d_element.getOrientation() = sofa::type::Quat<double>(msg.orientation.x, msg.orientation.y,
-                                      msg.orientation.z, msg.orientation.w);
-
-    d.push_back(d_element);
-}
-
-template<>
-void toRos2(const sofa::type::vector<RigidCoord3d> & d, geometry_msgs::msg::Pose & msg) {
-    msg.position.set__x(d[0][0]).set__y(d[0][1]).set__z(d[0][2]);
-    msg.orientation.set__x(d[0][3]).set__y(d[0][4]).set__z(d[0][5]).set__w(d[0][6]);
-}
-
 //RigidCoord vectors
 
 template<>
@@ -216,7 +198,6 @@ int regClassSofaRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<RigidDeriv3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidDeriv3d")
 .add<sofa::type::vector<RigidDeriv3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/PoseArray")
 .add<RigidCoord3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidCoord3d")
-.add<sofa::type::vector<RigidCoord3d>, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidCoord3d_Array")
 .add<sofa::type::vector<RigidCoord3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/Pose_RigidCoord3d_Array")
 .add<VecIndex,std_msgs::msg::UInt32MultiArray>("std_msgs::msg::UInt32MultiArray")
 
