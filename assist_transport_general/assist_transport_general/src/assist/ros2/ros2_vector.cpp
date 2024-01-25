@@ -47,19 +47,35 @@ void toRos2(const std::vector<Rigid> & d,geometry_msgs::msg::PoseArray & msg) {
     }
 }
 
+//template<>
+//void fromRos2(std::vector<double> & d_flow, const sensor_msgs::msg::JointState & d_ros) {
+//    d_flow.clear();
+//    for (unsigned i=0; i < d_ros.position.size(); i++)
+//        d_flow.push_back(d_ros.position[i]);
+//}
+
+//template<>
+//void toRos2(const std::vector<double> & d_flow, sensor_msgs::msg::JointState & d_ros) {
+
+//    for (unsigned i=0;i<d_flow.size();i++){
+//        d_ros.name.push_back("joint_a" + std::to_string(i));
+//        d_ros.position.push_back(d_flow[i]);
+//    }
+//}
+
 template<>
-void fromRos2(std::vector<double> & d_flow, const sensor_msgs::msg::JointState & d_ros) {
+void fromRos2(std::vector<double> & d_flow, const std_msgs::msg::Float64MultiArray & d_ros) {
     d_flow.clear();
-    for (unsigned i=0; i < d_ros.position.size(); i++)
-        d_flow.push_back(d_ros.position[i]);
+    for (unsigned i=0; i < d_ros.data.size(); i++)
+        d_flow.push_back(d_ros.data[i]);
 }
 
 template<>
-void toRos2(const std::vector<double> & d_flow, sensor_msgs::msg::JointState & d_ros) {
-
+void toRos2(const std::vector<double> & d_flow, std_msgs::msg::Float64MultiArray & d_ros) {
+    d_ros.data.clear();
     for (unsigned i=0;i<d_flow.size();i++){
-        d_ros.name.push_back("joint_a" + std::to_string(i));
-        d_ros.position.push_back(d_flow[i]);
+        //d_ros.name.push_back("joint_a" + std::to_string(i));
+        d_ros.data.push_back(d_flow[i]);
     }
 }
 
@@ -171,7 +187,8 @@ int regClassVectorRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>("sensor_msgs/msg/PointCloud")
 .add<std::vector<Vec2i>, std_msgs::msg::Int32MultiArray>("std_msgs::msg::Int32MultiArray")
 .add<std::vector<Rigid3dTypes>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/PoseArray")
-.add<std::vector<double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
+//.add<std::vector<double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
+.add<std::vector<double>, std_msgs::msg::Float64MultiArray>("std_msgs/msg/Float64MultiArray")
 .add<std::vector<Index>, std_msgs::msg::Int32MultiArray>("std_msgs/msg/Int32MultiArray")
 .add<std::vector<unsigned>, std_msgs::msg::Int32MultiArray>("std_msgs/msg/Int32MultiArray")
 //.add<Vec<6,double>, std_msgs::msg::Float64MultiArray>("std_msgs/msg/Float64MultiArray")
