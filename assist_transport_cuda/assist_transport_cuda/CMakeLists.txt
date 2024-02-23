@@ -36,6 +36,7 @@ file(GLOB_RECURSE CUDA_SOURCES
 ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 
 find_package(assist_core REQUIRED)
+find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
 #find_package(Sofa.GUI REQUIRED)
@@ -49,6 +50,7 @@ cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_S
 #add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME}
     assist_core
+    Sofa.Framework
     SofaCUDA
 )
 

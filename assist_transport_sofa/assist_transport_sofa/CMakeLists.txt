@@ -32,6 +32,7 @@ file(GLOB_RECURSE SOURCE_FILES
 ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 
 find_package(assist_core REQUIRED)
+find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 
 # Not pretty
