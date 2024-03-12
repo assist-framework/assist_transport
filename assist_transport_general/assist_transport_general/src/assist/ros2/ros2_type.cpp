@@ -69,25 +69,46 @@ void fromRos2(Vec<6,double> & vec, const sensor_msgs::msg::JointState & msg) {
 //}
 
 
+//template<>
+//void fromRos2(Rigid3dTypes & rigid,const geometry_msgs::msg::Pose & msg) {
+//    Vector3 center(msg.position.x, msg.position.y, msg.position.z);
+//    Quat orientation(msg.orientation.x, msg.orientation.y, msg.orientation.z, msg.orientation.w);
+//    rigid.getCenter() = center;
+//    rigid.getOrientation() = orientation;
+
+//}
+
+//template<>
+//void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::Pose & msg) {
+
+//    msg.position.set__x(rigid.getCenter().x());
+//    msg.position.set__y(rigid.getCenter().y());
+//    msg.position.set__z(rigid.getCenter().z());
+//    msg.orientation.set__x(rigid.getOrientation().at(0));
+//    msg.orientation.set__y(rigid.getOrientation().at(1));
+//    msg.orientation.set__z(rigid.getOrientation().at(2));
+//    msg.orientation.set__w(rigid.getOrientation().at(3));
+//}
+
 template<>
-void fromRos2(Rigid3dTypes & rigid,const geometry_msgs::msg::Pose & msg) {
-    Vector3 center(msg.position.x, msg.position.y, msg.position.z);
-    Quat orientation(msg.orientation.x, msg.orientation.y, msg.orientation.z, msg.orientation.w);
+void fromRos2(Rigid3dTypes & rigid,const geometry_msgs::msg::PoseStamped & msg) {
+    Vector3 center(msg.pose.position.x, msg.pose.position.y, msg.pose.position.z);
+    Quat orientation(msg.pose.orientation.x, msg.pose.orientation.y, msg.pose.orientation.z, msg.pose.orientation.w);
     rigid.getCenter() = center;
     rigid.getOrientation() = orientation;
 
 }
 
 template<>
-void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::Pose & msg) {
-
-    msg.position.set__x(rigid.getCenter().x());
-    msg.position.set__y(rigid.getCenter().y());
-    msg.position.set__z(rigid.getCenter().z());
-    msg.orientation.set__x(rigid.getOrientation().at(0));
-    msg.orientation.set__y(rigid.getOrientation().at(1));
-    msg.orientation.set__z(rigid.getOrientation().at(2));
-    msg.orientation.set__w(rigid.getOrientation().at(3));
+void toRos2(const Rigid3dTypes & rigid, geometry_msgs::msg::PoseStamped & msg) {
+    msg.header.set__frame_id("base_link");
+    msg.pose.position.set__x(rigid.getCenter().x());
+    msg.pose.position.set__y(rigid.getCenter().y());
+    msg.pose.position.set__z(rigid.getCenter().z());
+    msg.pose.orientation.set__x(rigid.getOrientation().at(0));
+    msg.pose.orientation.set__y(rigid.getOrientation().at(1));
+    msg.pose.orientation.set__z(rigid.getOrientation().at(2));
+    msg.pose.orientation.set__w(rigid.getOrientation().at(3));
 }
 
 //template<>
@@ -105,7 +126,8 @@ int regClassTypesRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<Vec3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose")
 //.add<Vec<6,double>, sensor_msgs::msg::JointState>("sensor_msgs/msg/JointState")
 //.add<Vec<6,double>, trajectory_msgs::msg::JointTrajectory>("trajectory_msgs/msg/JointTrajectory")
-.add<Rigid3dTypes, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_Rigid3d")
+//.add<Rigid3dTypes, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_Rigid3d")
+.add<Rigid3dTypes, geometry_msgs::msg::PoseStamped>("geometry_msgs/msg/PoseStamped_Rigid3d")
 ;
 
 }
