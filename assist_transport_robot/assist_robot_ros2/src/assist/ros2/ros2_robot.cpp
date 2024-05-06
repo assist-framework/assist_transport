@@ -64,6 +64,7 @@ void toRos2(const assist::robot::RobotJoints & d_flow, sensor_msgs::msg::JointSt
             d_ros.name.push_back("joint_a" + std::to_string(i));
             d_ros.position.push_back(d_flow[i]);
         }
+        d_ros.name.push_back("joint_a0");
         d_ros.position.push_back(d_flow[0]);
     }
 
