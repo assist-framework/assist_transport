@@ -6,6 +6,7 @@
 #include <assist/ros2/Ros2Transport.h>
 #include <assist/core/factory/TypeConvFactory.h>
 #include <assist/image/data/ProjectionTypes.h>
+#include <assist/opencv/data/OpenCVImageData.h>
 
 namespace cv {
 
@@ -16,7 +17,7 @@ namespace cv {
 namespace assist::ros2::transport {
 
 template<>
-void fromRos2(cv::Mat &img, const sensor_msgs::msg::Image &msg)
+void fromRos2(assist::opencv::OpenCVImageData &img, const sensor_msgs::msg::Image &msg)
 {
     cv_bridge::CvImagePtr cv_ptr;
     try
@@ -26,12 +27,14 @@ void fromRos2(cv::Mat &img, const sensor_msgs::msg::Image &msg)
     {
         std::cerr << "cv_bridge exception: " << e.what() << std::endl;
     }
-    img = cv_ptr->image;
+    if (not(msg.encoding.empty())){
+        img.asCVMat() = cv_ptr->image;
+    }
 }
 
 
 template<>
-void toRos2(const cv::Mat &img, sensor_msgs::msg::Image &msg)
+void toRos2(const assist::opencv::OpenCVImageData &img, sensor_msgs::msg::Image &msg)
 {
     if (img.empty()) return;
 
@@ -39,14 +42,14 @@ void toRos2(const cv::Mat &img, sensor_msgs::msg::Image &msg)
 //    rclcpp::Clock clock;
 //    msg.header.frame_id=framid++;
 //    msg.header.stamp = clock.now();
-
+    cv::Mat image = img.asCVMat();
     cv::Mat imgRGB;
-    if (img.channels() == 1)
-        cv::cvtColor(img, imgRGB, cv::COLOR_GRAY2RGB);
-    else if (img.channels() == 3)
-        imgRGB = img;
-    else if (img.channels() == 4)
-        cv::cvtColor(img, imgRGB, cv::COLOR_RGBA2RGB);
+    if (image.channels() == 1)
+        cv::cvtColor(image, imgRGB, cv::COLOR_GRAY2RGB);
+    else if (image.channels() == 3)
+        imgRGB = image;
+    else if (image.channels() == 4)
+        cv::cvtColor(image, imgRGB, cv::COLOR_RGBA2RGB);
 
     cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
 
@@ -95,7 +98,7 @@ void toRos2(const Vec2u & d,sensor_msgs::msg::CameraInfo & msg) {
 }
 
 int regClassCVRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
-.add<cv::Mat, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
+.add<assist::opencv::OpenCVImageData, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
 .add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo")
 .add<Vec2u, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo");
 
