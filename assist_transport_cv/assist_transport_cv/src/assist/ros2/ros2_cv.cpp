@@ -26,6 +26,7 @@ void fromRos2(assist::opencv::OpenCVImageData &img, const sensor_msgs::msg::Imag
     } catch (cv_bridge::Exception &e)
     {
         std::cerr << "cv_bridge exception: " << e.what() << std::endl;
+        std::cout << cv_ptr << std::endl;
     }
     if (not(msg.encoding.empty())){
         img.asCVMat() = cv_ptr->image;
@@ -38,22 +39,32 @@ void toRos2(const assist::opencv::OpenCVImageData &img, sensor_msgs::msg::Image 
 {
     if (img.empty()) return;
 
-//    static unsigned framid=0;
-//    rclcpp::Clock clock;
-//    msg.header.frame_id=framid++;
-//    msg.header.stamp = clock.now();
+    //    static unsigned framid=0;
+    //    rclcpp::Clock clock;
+    //    msg.header.frame_id=framid++;
+    //    msg.header.stamp = clock.now();
     cv::Mat image = img.asCVMat();
     cv::Mat imgRGB;
-    if (image.channels() == 1)
-        cv::cvtColor(image, imgRGB, cv::COLOR_GRAY2RGB);
-    else if (image.channels() == 3)
+    cv::Mat imgGray;
+    if (image.channels() == 1){
+        imgGray = image;
+        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "mono8", imgGray);
+
+        img_bridge.toImageMsg(msg);
+    }
+    else if (image.channels() == 3){
         imgRGB = image;
-    else if (image.channels() == 4)
+        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
+
+        img_bridge.toImageMsg(msg);
+    }
+    else if (image.channels() == 4){
         cv::cvtColor(image, imgRGB, cv::COLOR_RGBA2RGB);
 
-    cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
+        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
 
-    img_bridge.toImageMsg(msg);
+        img_bridge.toImageMsg(msg);
+    }
 }
 
 template<>
