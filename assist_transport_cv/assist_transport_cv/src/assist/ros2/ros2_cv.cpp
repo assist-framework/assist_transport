@@ -45,16 +45,13 @@ void toRos2(const assist::opencv::OpenCVImageData &img, sensor_msgs::msg::Image 
     //    msg.header.stamp = clock.now();
     cv::Mat image = img.asCVMat();
     cv::Mat imgRGB;
-    cv::Mat imgGray;
     if (image.channels() == 1){
-        imgGray = image;
-        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "mono8", imgGray);
+        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "mono8", image);
 
         img_bridge.toImageMsg(msg);
     }
     else if (image.channels() == 3){
-        imgRGB = image;
-        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
+        cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", image);
 
         img_bridge.toImageMsg(msg);
     }
