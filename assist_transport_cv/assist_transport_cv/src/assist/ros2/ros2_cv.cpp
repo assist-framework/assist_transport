@@ -115,16 +115,16 @@ void toRos2(const assist::image::BufferImageData &img, sensor_msgs::msg::Image &
     msg.height=static_cast<unsigned int>(img.height());
     msg.step=static_cast<unsigned int>(img.width()*img.channels());
 
-    std::vector<unsigned char> tabmsg;
-    const char* cstr = reinterpret_cast<const char*>(img.data());
-    std::cout<<img.width()*img.channels()*img.height() << std::endl;
-    for (size_t i=0; i<img.width()*img.channels()*img.height();i++)
+//    std::vector<unsigned char> tabmsg;
+//    const char* cstr = reinterpret_cast<const char*>(img.data());
+//    std::cout<<img.width()*img.channels()*img.height() << std::endl;
+//    for (size_t i=0; i<img.width()*img.channels()*img.height();i++)
 
-    {
+//    {
         //value = std::strtoul(str, nullptr, 10); // base 10
-        tabmsg.push_back(cstr[i]);
-    }
-    msg.data=tabmsg; //conversion d'un vec en unsigned int* je sais pas si ca passe
+//        tabmsg.push_back(cstr[i]);
+//    }
+    msg.data=img.dataVector(); //conversion d'un vec en unsigned int* je sais pas si ca passe
     //msg.data=img.data();
 
     if (img.channels()==3){
