@@ -1,1 +1,1 @@
-add_ros2_plugin(network/assist_transport/assist_transport_cv/assist_transport_cv)
+add_subdirectory(assist_transport_cv)
