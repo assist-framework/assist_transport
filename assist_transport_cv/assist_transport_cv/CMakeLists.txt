@@ -20,6 +20,7 @@ colcon_link_libraries(${PROJECT_NAME}
     std_msgs
     image_transport
     assist_ros2plugin
+    cv_bridge
 )
 
 find_package(assist_core REQUIRED)
