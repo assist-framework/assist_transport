@@ -9,7 +9,8 @@
     <license>TODO: License declaration</license>
     
     <depend>rclcpp</depend>
-    <depend>std_msgs</depend>
+    <depend>std_msgs</depend>      
+    <depend>geometry_msgs</depend>
     <depend>assist_ros2plugin</depend>
     <depend>assist_transport_sofa_msgs</depend>
     
