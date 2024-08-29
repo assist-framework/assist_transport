@@ -6,18 +6,6 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 
 include_directories(src/)
 
-find_package(ament_cmake REQUIRED)
-find_package(ament_cmake_auto REQUIRED)
-find_package(builtin_interfaces REQUIRED)
-find_package(rosidl_default_generators REQUIRED)
-
-set(required_dependencies
-    "rclcpp"
-    "std_msgs"
-    "image_transport"
-    "assist_ros2plugin"
-)
-
 file(GLOB_RECURSE HEADER_FILES
     "src/*.h"
     "src/*.inl"
@@ -27,18 +15,21 @@ file(GLOB_RECURSE SOURCE_FILES
     "src/*.cpp"
 )
 
-ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
+colcon_link_libraries(${PROJECT_NAME} 
+    rclcpp
+    std_msgs
+    image_transport
+    assist_ros2plugin
+    cv_bridge
+)
 
 find_package(assist_core REQUIRED)
 find_package(assist_cv REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME} assist_core assist_cv)
-                      
-ament_target_dependencies(${PROJECT_NAME} ${required_dependencies})
-
-ament_export_include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/)
-
-ament_auto_package()
-
-
+            
+assist_create_autoload(${PROJECT_NAME}  
+    assist_ros2plugin
+    assist_cv
+)

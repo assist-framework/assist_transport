@@ -1,9 +1,6 @@
 #include <assist/ros2/Ros2Transport.h>
-#include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <std_msgs/msg/float32_multi_array.hpp>
-#include <opencv2/opencv.hpp>
 #include <Eigen/Core>
-//#include <assist_eigen_msgs/srv/eigenxd.hpp>
 #include <assist_eigen_msgs/srv/eigen_xd.hpp>
 #include <image_transport/image_transport.hpp>
 #include <assist/core/factory/TypeConvFactory.h>

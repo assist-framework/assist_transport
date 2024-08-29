@@ -152,7 +152,7 @@ void fromRos2(std::vector<Vec3d> & d,const sensor_msgs::msg::PointCloud & msg) {
 template<>
 void toRos2(const std::vector<Vec3d> & d,sensor_msgs::msg::PointCloud & msg) {
 
-	msg.points.clear();
+    msg.points.clear();
     for (unsigned i = 0; i < d.size(); i++)
     {
         sensor_msgs::msg::PointCloud::_points_type::value_type P;

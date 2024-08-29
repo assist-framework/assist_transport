@@ -1,3 +1,3 @@
-add_ros2_plugin(network/assist_transport/assist_transport_eigen/assist_eigen_msgs)
-add_ros2_plugin(network/assist_transport/assist_transport_eigen/assist_eigen_ros2)
+add_ros2_plugin_msgs(assist_eigen_msgs)
+add_ros2_plugin(assist_eigen_ros2)
 
