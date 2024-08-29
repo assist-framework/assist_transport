@@ -15,5 +15,4 @@ colcon_link_libraries(${PROJECT_NAME}
     geometry_msgs
 )
 
-add_library(${PROJECT_NAME} ${MESSAGE_FILES})
-target_link_libraries(${PROJECT_NAME} )
+add_library(${PROJECT_NAME} INTERFACE ${MESSAGE_FILES})

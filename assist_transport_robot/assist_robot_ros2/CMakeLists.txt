@@ -33,5 +33,9 @@ target_link_libraries(${PROJECT_NAME}
     assist_robot
 )
 
+assist_create_autoload(${PROJECT_NAME} 
+    assist_ros2plugin
+    assist_robot
+)
 
 

@@ -29,3 +29,7 @@ find_package(assist_cv REQUIRED)
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME} assist_core assist_cv)
             
+assist_create_autoload(${PROJECT_NAME}  
+    assist_ros2plugin
+    assist_cv
+)

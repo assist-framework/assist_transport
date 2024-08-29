@@ -1,3 +1,3 @@
-add_ros2_plugin(network/assist_transport/assist_transport_sofa/assist_transport_sofa_msgs)
+add_ros2_plugin_msgs(network/assist_transport/assist_transport_sofa/assist_transport_sofa_msgs)
 add_ros2_plugin(network/assist_transport/assist_transport_sofa/assist_transport_sofa)
 
