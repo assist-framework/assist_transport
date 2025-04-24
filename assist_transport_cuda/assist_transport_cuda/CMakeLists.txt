@@ -35,7 +35,7 @@ find_package(assist_core REQUIRED)
 find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
-#find_package(Sofa.GUI REQUIRED)
+find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
 # Not pretty
 

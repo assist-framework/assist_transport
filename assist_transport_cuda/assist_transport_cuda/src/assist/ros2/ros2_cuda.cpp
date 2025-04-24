@@ -5,7 +5,6 @@
 #include <std_msgs/msg/float64_multi_array.hpp>
 #include <std_msgs/msg/string.hpp>
 #include <std_msgs/msg/bool.hpp>
-#include <assist_transport_cuda_msgs/srv/int.hpp>
 #include <assist/ros2/Ros2Transport.h>
 #include <geometry_msgs/msg/point.hpp>
 #include <sensor_msgs/msg/point_cloud.hpp>
