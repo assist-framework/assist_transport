@@ -8,13 +8,14 @@ include_directories(src/)
 
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
+set_colcon_var(${PROJECT_NAME} SofaCUDA_FOUND TRUE)
+
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
     std_msgs
     geometry_msgs
     sensor_msgs
     assist_ros2plugin
-    assist_transport_cuda_msgs
 )
 
 file(GLOB_RECURSE HEADER_FILES

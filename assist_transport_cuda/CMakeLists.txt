@@ -1,3 +1,2 @@
-add_ros2_plugin_msgs(assist_transport_cuda_msgs)
 add_ros2_plugin(assist_transport_cuda)
 
