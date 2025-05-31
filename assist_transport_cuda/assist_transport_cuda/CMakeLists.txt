@@ -8,7 +8,13 @@ include_directories(src/)
 
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
-set_colcon_var(${PROJECT_NAME} SofaCUDA_FOUND TRUE)
+set_colcon_var(SofaCUDA_FOUND TRUE)
+set_colcon_var(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
+set_colcon_var(CUDACXX ${CUDACXX})
+set_colcon_var(CUDA_ARCH ${CUDA_ARCH})
+set_colcon_var(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})
+
+enable_language(CUDA)
 
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
@@ -31,6 +37,8 @@ file(GLOB_RECURSE CUDA_SOURCES
     "src/*.cu"
 )
 
+find_package(CUDAToolkit REQUIRED)
+find_package(CUDA QUIET REQUIRED)
 find_package(assist_core REQUIRED)
 find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
