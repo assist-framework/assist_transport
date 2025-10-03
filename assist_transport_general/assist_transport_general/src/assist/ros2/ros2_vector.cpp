@@ -130,16 +130,16 @@ void toRos2(const Vec<6,double> & vec, std_msgs::msg::Float64MultiArray & d_ros)
 
 //}
 
-template<>
-void fromRos2(core::vector<Rigid> & d,const geometry_msgs::msg::PoseArray & msg) {
-    fromRos2<std::vector<Rigid>,geometry_msgs::msg::PoseArray>(d,msg);
+//template<>
+//void fromRos2(std::vector<Rigid> & d,const geometry_msgs::msg::PoseArray & msg) {
+//    fromRos2<std::vector<Rigid>,geometry_msgs::msg::PoseArray>(d,msg);
 
-}
+//}
 
-template<>
-void toRos2(const core::vector<Rigid> & d,geometry_msgs::msg::PoseArray & msg) {
-    toRos2<std::vector<Rigid>,geometry_msgs::msg::PoseArray>(d,msg);
-}
+//template<>
+//void toRos2(const std::vector<Rigid> & d,geometry_msgs::msg::PoseArray & msg) {
+//    toRos2<std::vector<Rigid>,geometry_msgs::msg::PoseArray>(d,msg);
+//}
 
 template<>
 void fromRos2(std::vector<Vec3d> & d,const sensor_msgs::msg::PointCloud & msg) {
