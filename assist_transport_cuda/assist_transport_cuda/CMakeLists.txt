@@ -48,6 +48,8 @@ cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_S
 target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
+    Sofa.SimpleApi
+    Sofa.Component.Collision.Detection.Algorithm
     SofaCUDA
 )
 

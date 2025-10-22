@@ -35,6 +35,7 @@ colcon_link_libraries(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
+    Sofa.SimpleApi
 )
 
 assist_create_autoload(${PROJECT_NAME} 
