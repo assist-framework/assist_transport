@@ -8,11 +8,12 @@ include_directories(src/)
 
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
-set_colcon_var(SofaCUDA_FOUND TRUE)
-set_colcon_var(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
-set_colcon_var(CUDACXX ${CUDACXX})
-set_colcon_var(CUDA_ARCH ${CUDA_ARCH})
-set_colcon_var(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})
+add_colcon_cmake("
+set(SofaCUDA_FOUND TRUE)
+set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
+set(CUDACXX ${CUDACXX})
+set(CUDA_ARCH ${CUDA_ARCH})
+set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
 
 enable_language(CUDA)
 
