@@ -8,22 +8,7 @@ include_directories(src/)
 
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
-add_colcon_cmake("
-set(SofaCUDA_FOUND TRUE)
-set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
-set(CUDACXX ${CUDACXX})
-set(CUDA_ARCH ${CUDA_ARCH})
-set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
-
 enable_language(CUDA)
-
-colcon_link_libraries(${PROJECT_NAME}
-    rclcpp
-    std_msgs
-    geometry_msgs
-    sensor_msgs
-    assist_ros2plugin
-)
 
 file(GLOB_RECURSE HEADER_FILES
     "src/*.h"
@@ -48,6 +33,13 @@ find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
 # Not pretty
 
+add_colcon_cmake("
+set(SofaCUDA_FOUND TRUE)
+set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
+set(CUDACXX ${CUDACXX})
+set(CUDA_ARCH ${CUDA_ARCH})
+set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
+
 cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
 cuda_include_directories("${CMAKE_BINARY_DIR}/include")
 cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCES} ${README_FILES} OPTIONS ${VERBOSE_PTXAS} ${WINDOWSOPTIONS})
@@ -57,6 +49,14 @@ target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
     SofaCUDA
+)
+
+colcon_link_libraries(${PROJECT_NAME}
+    rclcpp
+    std_msgs
+    geometry_msgs
+    sensor_msgs
+    assist_ros2plugin
 )
 
 assist_create_autoload(${PROJECT_NAME} 

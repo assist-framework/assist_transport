@@ -11,9 +11,9 @@ file(GLOB_RECURSE MESSAGE_FILES
 
 )
 
+add_library(${PROJECT_NAME} INTERFACE ${MESSAGE_FILES})
+
 colcon_link_libraries(${PROJECT_NAME}
     std_msgs
     geometry_msgs
 )
-
-add_library(${PROJECT_NAME} INTERFACE ${MESSAGE_FILES})

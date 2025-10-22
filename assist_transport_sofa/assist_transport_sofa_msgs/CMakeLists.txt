@@ -10,8 +10,8 @@ file(GLOB_RECURSE MESSAGE_FILES
     "*.srv"
 )
 
-colcon_link_libraries(${PROJECT_NAME}
-    std_msgs    
-)
-
 add_library(${PROJECT_NAME} INTERFACE ${MESSAGE_FILES})
+
+colcon_link_libraries(${PROJECT_NAME}
+    std_msgs
+)

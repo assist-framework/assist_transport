@@ -15,7 +15,13 @@ file(GLOB_RECURSE SOURCE_FILES
     "src/*.cpp"
 )
 
-colcon_link_libraries(${PROJECT_NAME} 
+find_package(assist_core REQUIRED)
+find_package(assist_cv REQUIRED)
+
+add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
+
+
+colcon_link_libraries(${PROJECT_NAME}
     rclcpp
     std_msgs
     image_transport
@@ -23,10 +29,6 @@ colcon_link_libraries(${PROJECT_NAME}
     cv_bridge
 )
 
-find_package(assist_core REQUIRED)
-find_package(assist_cv REQUIRED)
-
-add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME} assist_core assist_cv)
             
 assist_create_autoload(${PROJECT_NAME}  

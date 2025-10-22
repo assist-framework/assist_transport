@@ -8,15 +8,6 @@ include_directories(src/)
 
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
-colcon_link_libraries(${PROJECT_NAME}
-    rclcpp
-    std_msgs
-    geometry_msgs
-    sensor_msgs
-    assist_ros2plugin
-    assist_transport_sofa_msgs
-)
-
 file(GLOB_RECURSE HEADER_FILES
     "src/*.h"
     "src/*.inl"
@@ -31,6 +22,16 @@ find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES})
+
+colcon_link_libraries(${PROJECT_NAME}
+    rclcpp
+    std_msgs
+    geometry_msgs
+    sensor_msgs
+    assist_ros2plugin
+    assist_transport_sofa_msgs
+)
+
 target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
