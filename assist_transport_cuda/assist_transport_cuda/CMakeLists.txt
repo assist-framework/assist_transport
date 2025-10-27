@@ -1,28 +1,20 @@
 cmake_minimum_required(VERSION 3.5)
 project(assist_transport_cuda)
-
 set(CMAKE_CXX_STANDARD 17)
 add_compile_options(-Wall -Wextra -Wpedantic)
-
 include_directories(src/)
-
 set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
-
 enable_language(CUDA)
-
 file(GLOB_RECURSE HEADER_FILES
     "src/*.h"
     "src/*.inl"
 )
-
 file(GLOB_RECURSE SOURCE_FILES
     "src/*.cpp"
 )
-
 file(GLOB_RECURSE CUDA_SOURCES
     "src/*.cu"
 )
-
 find_package(CUDAToolkit REQUIRED)
 find_package(CUDA QUIET REQUIRED)
 find_package(assist_core REQUIRED)
@@ -32,18 +24,15 @@ find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
 find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
 # Not pretty
-
 add_colcon_cmake("
 set(SofaCUDA_FOUND TRUE)
 set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
 set(CUDACXX ${CUDACXX})
 set(CUDA_ARCH ${CUDA_ARCH})
 set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
-
 cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
 cuda_include_directories("${CMAKE_BINARY_DIR}/include")
 cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCES} ${README_FILES} OPTIONS ${VERBOSE_PTXAS} ${WINDOWSOPTIONS})
-
 #add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME}
     assist_core
@@ -52,7 +41,6 @@ target_link_libraries(${PROJECT_NAME}
     Sofa.Component.Collision.Detection.Algorithm
     SofaCUDA
 )
-
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
     std_msgs
@@ -60,9 +48,7 @@ colcon_link_libraries(${PROJECT_NAME}
     sensor_msgs
     assist_ros2plugin
 )
-
 assist_create_autoload(${PROJECT_NAME} 
     assist_ros2plugin
     assist_sofa
 )
-
