@@ -24,12 +24,16 @@ find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
 find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
 # Not pretty
-add_colcon_cmake("
+
+add_colcon_cmake(${PROJECT_NAME}
+"
 set(SofaCUDA_FOUND TRUE)
 set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
-set(CUDACXX ${CUDACXX})
-set(CUDA_ARCH ${CUDA_ARCH})
-set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
+set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})
+set(CMAKE_CUDA_HOST_COMPILER ${CMAKE_CUDA_HOST_COMPILER})
+set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})
+")
+
 cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
 cuda_include_directories("${CMAKE_BINARY_DIR}/include")
 cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCES} ${README_FILES} OPTIONS ${VERBOSE_PTXAS} ${WINDOWSOPTIONS})
