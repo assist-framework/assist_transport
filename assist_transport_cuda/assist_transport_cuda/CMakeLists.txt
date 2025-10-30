@@ -16,7 +16,6 @@ file(GLOB_RECURSE CUDA_SOURCES
     "src/*.cu"
 )
 find_package(CUDAToolkit REQUIRED)
-find_package(CUDA QUIET REQUIRED)
 find_package(assist_core REQUIRED)
 find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
@@ -34,9 +33,9 @@ set(CMAKE_CUDA_HOST_COMPILER ${CMAKE_CUDA_HOST_COMPILER})
 set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})
 ")
 
-cuda_include_directories("${SofaCUDA_SOURCE_DIR}")
-cuda_include_directories("${CMAKE_BINARY_DIR}/include")
-cuda_add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCES} ${README_FILES} OPTIONS ${VERBOSE_PTXAS} ${WINDOWSOPTIONS})
+include_directories("${SofaCUDA_SOURCE_DIR}")
+include_directories("${CMAKE_BINARY_DIR}/include")
+add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCES} ${README_FILES})
 #add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME}
     assist_core
