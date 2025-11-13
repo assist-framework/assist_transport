@@ -14,7 +14,6 @@
 #include <geometry_msgs/msg/pose_array.hpp>
 
 //#include <assist/sofa/fromRos2Data.h>
-#include <assist/core/model/TaskPolicy.h>
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/type/RigidTypes.h>
 //#include <sofa/core/topology/BaseTopology.h>
