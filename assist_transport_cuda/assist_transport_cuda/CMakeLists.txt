@@ -15,6 +15,9 @@ file(GLOB_RECURSE SOURCE_FILES
 file(GLOB_RECURSE CUDA_SOURCES
     "src/*.cu"
 )
+
+find_package(spdlog_header_only REQUIRED)
+find_package(tight_inclusion REQUIRED)
 find_package(CUDAToolkit REQUIRED)
 find_package(assist_core REQUIRED)
 find_package(Sofa.SimpleApi REQUIRED)
@@ -39,6 +42,8 @@ add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCE
 #add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME}
     assist_core
+    tight_inclusion
+    spdlog_header_only
     Sofa.Framework
     Sofa.SimpleApi
     Sofa.Component.Collision.Detection.Algorithm
