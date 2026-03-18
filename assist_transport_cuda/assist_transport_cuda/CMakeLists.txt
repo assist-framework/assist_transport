@@ -25,6 +25,7 @@ find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
 find_package(Sofa.GUI REQUIRED)
 find_package(SofaCUDA REQUIRED)
+# find_package(SofaCUDA.Core REQUIRED)
 # Not pretty
 
 add_colcon_cmake(${PROJECT_NAME}
@@ -34,6 +35,9 @@ set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
 set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})
 set(CMAKE_CUDA_HOST_COMPILER ${CMAKE_CUDA_HOST_COMPILER})
 set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})
+
+include_directories("${SofaCUDA_SOURCE_DIR}/src")
+include_directories("${SofaCUDA.Core_SOURCE_DIR}/src")
 ")
 
 include_directories("${SofaCUDA_SOURCE_DIR}")
@@ -48,6 +52,7 @@ target_link_libraries(${PROJECT_NAME}
     Sofa.SimpleApi
     Sofa.Component.Collision.Detection.Algorithm
     SofaCUDA
+    # SofaCUDA.Core
 )
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
