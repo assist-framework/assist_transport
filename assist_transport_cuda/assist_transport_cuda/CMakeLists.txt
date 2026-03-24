@@ -20,13 +20,18 @@ find_package(spdlog_header_only REQUIRED)
 find_package(tight_inclusion REQUIRED)
 find_package(CUDAToolkit REQUIRED)
 find_package(assist_core REQUIRED)
-find_package(Sofa.SimpleApi REQUIRED)
+# find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
-find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
-find_package(Sofa.GUI REQUIRED)
-find_package(SofaCUDA REQUIRED)
+find_package(Sofa.GL REQUIRED)
+find_package(Sofa.Component.Mass REQUIRED)
+# find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
+# find_package(Sofa.GUI REQUIRED)
+
+# find_package(SofaCUDA REQUIRED)
 # find_package(SofaCUDA.Core REQUIRED)
 # Not pretty
+
+get_target_property(SOFA_CUDA_CORE_INCLUDE_DIRS SofaCUDA.Core INCLUDE_DIRECTORIES)
 
 add_colcon_cmake(${PROJECT_NAME}
 "
@@ -38,6 +43,9 @@ set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})
 
 include_directories("${SofaCUDA_SOURCE_DIR}/src")
 include_directories("${SofaCUDA.Core_SOURCE_DIR}/src")
+include_directories("${SOFA_CUDA_CORE_INCLUDE_DIRS}")
+
+
 ")
 
 include_directories("${SofaCUDA_SOURCE_DIR}")
@@ -46,13 +54,16 @@ add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES} ${CUDA_SOURCE
 #add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 target_link_libraries(${PROJECT_NAME}
     assist_core
-    tight_inclusion
-    spdlog_header_only
+    # tight_inclusion
+    # spdlog_header_only
     Sofa.Framework
-    Sofa.SimpleApi
-    Sofa.Component.Collision.Detection.Algorithm
-    SofaCUDA
+    Sofa.GL
+    Sofa.Component.Mass
+    # Sofa.SimpleApi
+    # Sofa.Component.Collision.Detection.Algorithm
+    # SofaCUDA
     # SofaCUDA.Core
+    CUDA::cublas
 )
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
