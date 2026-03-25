@@ -1,0 +1,13 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_cv/assist_transport_cv/src/assist/ros2/ros2_cv.cpp": {
+        "factory": null,
+        "file_timestamp": 1770308682,
+        "include_path": "assist/ros2/ros2_cv.cpp",
+        "module": "assist_transport_cv"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_cv/assist_transport_cv/src/initPlugin.cpp": {
+        "file_timestamp": 1770308682,
+        "include_path": "initPlugin.cpp",
+        "module": "assist_transport_cv"
+    }
+}

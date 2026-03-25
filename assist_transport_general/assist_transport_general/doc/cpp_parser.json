@@ -1,0 +1,55 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_basic.cpp": {
+        "factory": {
+            "add": {
+                "bool,std_msgs::msg::Bool": {
+                    "docs": [
+                        "std_msgs/msg/Bool"
+                    ]
+                },
+                "double,std_msgs::msg::Float64": {
+                    "docs": [
+                        "std_msgs/msg/Float64"
+                    ]
+                },
+                "int,std_msgs::msg::Int32": {
+                    "docs": [
+                        "std_msgs/msg/Int32"
+                    ]
+                },
+                "unsigned,std_msgs::msg::UInt32": {
+                    "docs": [
+                        "std_msgs/msg/UInt32"
+                    ]
+                }
+            },
+            "add_service": {
+                "int,assist_transport_general_msgs::srv::Int": {
+                    "docs": [
+                        "assist_transport_general_msgs::srv::Int"
+                    ]
+                }
+            }
+        },
+        "file_timestamp": 1770308682,
+        "include_path": "assist/ros2/ros2_basic.cpp",
+        "module": "assist_transport_general"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_type.cpp": {
+        "factory": null,
+        "file_timestamp": 1770308682,
+        "include_path": "assist/ros2/ros2_type.cpp",
+        "module": "assist_transport_general"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_vector.cpp": {
+        "factory": null,
+        "file_timestamp": 1770308682,
+        "include_path": "assist/ros2/ros2_vector.cpp",
+        "module": "assist_transport_general"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/initPlugin.cpp": {
+        "file_timestamp": 1770308682,
+        "include_path": "initPlugin.cpp",
+        "module": "assist_transport_general"
+    }
+}
