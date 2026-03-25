@@ -1,21 +1,23 @@
 {
-    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_sofa/assist_transport_sofa/src/assist/ros2/ros2_sofa.cpp": {
-        "factory": {
-            "add": {
-                "VecIndex,std_msgs::msg::UInt32MultiArray": {
-                    "docs": [
-                        "std_msgs::msg::UInt32MultiArray"
-                    ]
+    "dependencies": "assist_core;Sofa.Framework;Sofa.SimpleApi",
+    "module": "assist_transport_sofa",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_sofa/assist_transport_sofa/src/assist/ros2/ros2_sofa.cpp": {
+            "factory": {
+                "add": {
+                    "VecIndex,std_msgs::msg::UInt32MultiArray": {
+                        "docs": [
+                            "std_msgs::msg::UInt32MultiArray"
+                        ]
+                    }
                 }
-            }
+            },
+            "file_timestamp": 1770308682,
+            "include_path": "assist/ros2/ros2_sofa.cpp"
         },
-        "file_timestamp": 1770308682,
-        "include_path": "assist/ros2/ros2_sofa.cpp",
-        "module": "assist_transport_sofa"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_sofa/assist_transport_sofa/src/initPlugin.cpp": {
-        "file_timestamp": 1770308682,
-        "include_path": "initPlugin.cpp",
-        "module": "assist_transport_sofa"
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_sofa/assist_transport_sofa/src/initPlugin.cpp": {
+            "file_timestamp": 1770308682,
+            "include_path": "initPlugin.cpp"
+        }
     }
 }

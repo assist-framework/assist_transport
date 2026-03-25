@@ -1,12 +1,14 @@
 {
-    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_eigen/assist_eigen_ros2/src/assist/ros2/ros2_eigen.cpp": {
-        "file_timestamp": 1770308682,
-        "include_path": "assist/ros2/ros2_eigen.cpp",
-        "module": "assist_eigen_ros2"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_eigen/assist_eigen_ros2/src/initPlugin.cpp": {
-        "file_timestamp": 1770308682,
-        "include_path": "initPlugin.cpp",
-        "module": "assist_eigen_ros2"
+    "dependencies": "assist_core",
+    "module": "assist_eigen_ros2",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_eigen/assist_eigen_ros2/src/assist/ros2/ros2_eigen.cpp": {
+            "file_timestamp": 1770308682,
+            "include_path": "assist/ros2/ros2_eigen.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_eigen/assist_eigen_ros2/src/initPlugin.cpp": {
+            "file_timestamp": 1770308682,
+            "include_path": "initPlugin.cpp"
+        }
     }
 }
