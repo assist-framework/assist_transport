@@ -1,0 +1,14 @@
+{
+    "dependencies": "assist_core;Sofa.Framework;Sofa.GL;Sofa.Component.Mass",
+    "module": "assist_transport_cuda",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_cuda/assist_transport_cuda/src/assist/ros2/ros2_cuda.cpp": {
+            "file_timestamp": 1770308682,
+            "include_path": "assist/ros2/ros2_cuda.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_cuda/assist_transport_cuda/src/initPlugin.cpp": {
+            "file_timestamp": 1770308682,
+            "include_path": "initPlugin.cpp"
+        }
+    }
+}
