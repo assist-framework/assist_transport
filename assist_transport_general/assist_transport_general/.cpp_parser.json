@@ -2,7 +2,7 @@
     "dependencies": "assist_core",
     "module": "assist_transport_general",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_basic.cpp": {
+        "src/assist/ros2/ros2_basic.cpp": {
             "factory": {
                 "add": {
                     "bool,std_msgs::msg::Bool": {
@@ -37,15 +37,15 @@
             "file_timestamp": 1770308682,
             "include_path": "assist/ros2/ros2_basic.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_type.cpp": {
+        "src/assist/ros2/ros2_type.cpp": {
             "file_timestamp": 1770308682,
             "include_path": "assist/ros2/ros2_type.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/assist/ros2/ros2_vector.cpp": {
+        "src/assist/ros2/ros2_vector.cpp": {
             "file_timestamp": 1770308682,
             "include_path": "assist/ros2/ros2_vector.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_general/assist_transport_general/src/initPlugin.cpp": {
+        "src/initPlugin.cpp": {
             "file_timestamp": 1770308682,
             "include_path": "initPlugin.cpp"
         }

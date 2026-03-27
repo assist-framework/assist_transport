@@ -2,7 +2,7 @@
     "dependencies": "assist_core;assist_robot",
     "module": "assist_robot_ros2",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_robot/assist_robot_ros2/src/assist/ros2/ros2_robot.cpp": {
+        "src/assist/ros2/ros2_robot.cpp": {
             "factory": {
                 "add": {
                     "assist::robot::transform::RobotTransform,assist_robot_msgs::msg::TransformScaled": {
@@ -15,7 +15,7 @@
             "file_timestamp": 1770308682,
             "include_path": "assist/ros2/ros2_robot.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/network/assist_transport/assist_transport_robot/assist_robot_ros2/src/initPlugin.cpp": {
+        "src/initPlugin.cpp": {
             "file_timestamp": 1770308682,
             "include_path": "initPlugin.cpp"
         }
