@@ -3,11 +3,45 @@
     "module": "assist_transport_cv",
     "sources": {
         "src/assist/ros2/ros2_cv.cpp": {
-            "file_timestamp": 1770308682,
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "Image",
+                            "namespace": "assist::opencv::OpenCVImageData, sensor_msgs::msg",
+                            "params": [
+                                "\"sensor_msgs/msg/Image\""
+                            ]
+                        },
+                        {
+                            "class": "CameraInfo",
+                            "namespace": "assist::image::ProjectionMatrixData, sensor_msgs::msg",
+                            "params": [
+                                "\"sensor_msgs/msg/CameraInfo\""
+                            ]
+                        },
+                        {
+                            "class": "CameraInfo",
+                            "namespace": "Vec2u, sensor_msgs::msg",
+                            "params": [
+                                "\"sensor_msgs/msg/CameraInfo\""
+                            ]
+                        },
+                        {
+                            "class": "Image",
+                            "namespace": "assist::image::BufferImageData, sensor_msgs::msg",
+                            "params": [
+                                "\"sensor_msgs/msg/Image\""
+                            ]
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_cv.cpp"
         },
         "src/initPlugin.cpp": {
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "initPlugin.cpp"
         }
     }

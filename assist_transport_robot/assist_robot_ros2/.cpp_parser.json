@@ -3,20 +3,31 @@
     "module": "assist_robot_ros2",
     "sources": {
         "src/assist/ros2/ros2_robot.cpp": {
-            "factory": {
-                "add": {
-                    "assist::robot::transform::RobotTransform,assist_robot_msgs::msg::TransformScaled": {
-                        "docs": [
-                            "assist_robot_msgs/msg/TransformScaled"
-                        ]
-                    }
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "TransformScaled",
+                            "namespace": "assist::robot::transform::RobotTransform,assist_robot_msgs::msg",
+                            "params": [
+                                "\"assist_robot_msgs/msg/TransformScaled\""
+                            ]
+                        },
+                        {
+                            "class": "JointState",
+                            "namespace": "assist::robot::RobotJoints, sensor_msgs::msg",
+                            "params": [
+                                "\"sensor_msgs/msg/JointState\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_robot.cpp"
         },
         "src/initPlugin.cpp": {
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "initPlugin.cpp"
         }
     }

@@ -3,20 +3,24 @@
     "module": "assist_transport_sofa",
     "sources": {
         "src/assist/ros2/ros2_sofa.cpp": {
-            "factory": {
-                "add": {
-                    "VecIndex,std_msgs::msg::UInt32MultiArray": {
-                        "docs": [
-                            "std_msgs::msg::UInt32MultiArray"
-                        ]
-                    }
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "UInt32MultiArray",
+                            "namespace": "VecIndex,std_msgs::msg",
+                            "params": [
+                                "\"std_msgs::msg::UInt32MultiArray\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_sofa.cpp"
         },
         "src/initPlugin.cpp": {
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "initPlugin.cpp"
         }
     }

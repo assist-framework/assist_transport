@@ -3,50 +3,141 @@
     "module": "assist_transport_general",
     "sources": {
         "src/assist/ros2/ros2_basic.cpp": {
-            "factory": {
-                "add": {
-                    "bool,std_msgs::msg::Bool": {
-                        "docs": [
-                            "std_msgs/msg/Bool"
-                        ]
-                    },
-                    "double,std_msgs::msg::Float64": {
-                        "docs": [
-                            "std_msgs/msg/Float64"
-                        ]
-                    },
-                    "int,std_msgs::msg::Int32": {
-                        "docs": [
-                            "std_msgs/msg/Int32"
-                        ]
-                    },
-                    "unsigned,std_msgs::msg::UInt32": {
-                        "docs": [
-                            "std_msgs/msg/UInt32"
-                        ]
-                    }
-                },
-                "add_service": {
-                    "int,assist_transport_general_msgs::srv::Int": {
-                        "docs": [
-                            "assist_transport_general_msgs::srv::Int"
-                        ]
-                    }
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "Int32",
+                            "namespace": "int,std_msgs::msg",
+                            "params": [
+                                "\"std_msgs/msg/Int32\""
+                            ]
+                        },
+                        {
+                            "class": "UInt32",
+                            "namespace": "unsigned,std_msgs::msg",
+                            "params": [
+                                "\"std_msgs/msg/UInt32\""
+                            ]
+                        },
+                        {
+                            "class": "Float64",
+                            "namespace": "double,std_msgs::msg",
+                            "params": [
+                                "\"std_msgs/msg/Float64\""
+                            ]
+                        },
+                        {
+                            "class": "String",
+                            "namespace": "std::string, std_msgs::msg",
+                            "params": [
+                                "\"std_msgs/msg/String\""
+                            ]
+                        },
+                        {
+                            "class": "Bool",
+                            "namespace": "bool,std_msgs::msg",
+                            "params": [
+                                "\"std_msgs/msg/Bool\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_basic.cpp"
         },
         "src/assist/ros2/ros2_type.cpp": {
-            "file_timestamp": 1770308682,
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "Point",
+                            "namespace": "Vec3d, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/Point\""
+                            ]
+                        },
+                        {
+                            "class": "Pose",
+                            "namespace": "Vec3d, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/Pose\""
+                            ]
+                        },
+                        {
+                            "class": "PoseStamped",
+                            "namespace": "Rigid3dTypes, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/PoseStamped_Rigid3d\""
+                            ]
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_type.cpp"
         },
         "src/assist/ros2/ros2_vector.cpp": {
-            "file_timestamp": 1770308682,
+            "factories": {
+                "assist::ros2::transport::FactoryRos2": {
+                    "RegisterClass": [
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"sensor_msgs/msg/PointCloud\""
+                            ],
+                            "template": "Vec3d"
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"std_msgs::msg::Int32MultiArray\""
+                            ],
+                            "template": "Vec2i"
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"geometry_msgs/msg/PoseArray\""
+                            ],
+                            "template": "Rigid3dTypes"
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"std_msgs/msg/Float64MultiArray\""
+                            ],
+                            "template": "double"
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"std_msgs/msg/Int32MultiArray\""
+                            ],
+                            "template": "Index"
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "std",
+                            "params": [
+                                "\"std_msgs/msg/Int32MultiArray\""
+                            ],
+                            "template": "unsigned"
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1770311215,
             "include_path": "assist/ros2/ros2_vector.cpp"
         },
         "src/initPlugin.cpp": {
-            "file_timestamp": 1770308682,
+            "file_timestamp": 1770311215,
             "include_path": "initPlugin.cpp"
         }
     }
