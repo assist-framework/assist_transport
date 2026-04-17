@@ -7,6 +7,7 @@
 #include <std_msgs/msg/bool.hpp>
 #include <assist_transport_general_msgs/srv/int.hpp>
 #include <assist/ros2/Ros2Transport.h>
+#include <assist/ros2/Ros2Factory.h>
 
 namespace assist::ros2::transport {
 

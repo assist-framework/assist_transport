@@ -22,6 +22,7 @@
 #include <sofa/type/vector.h>
 #include <sofa/type/Vec.h>
 #include <sofa/type/Quat.h>
+#include <assist/ros2/Ros2Factory.h>
 
 typedef sofa::type::vector< sofa::Index > VecIndex;
 

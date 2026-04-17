@@ -7,6 +7,7 @@
 #include <assist/core/factory/TypeConvFactory.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/opencv/data/OpenCVImageData.h>
+#include <assist/ros2/Ros2Factory.h>
 
 namespace cv {
 

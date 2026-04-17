@@ -21,6 +21,7 @@
 #include <sofa/type/Vec.h>
 #include <sofa/type/Quat.h>
 #include <sofa/gpu/cuda/CudaTypes.h>
+#include <assist/ros2/Ros2Factory.h>
 
 namespace assist::ros2::transport {
 
