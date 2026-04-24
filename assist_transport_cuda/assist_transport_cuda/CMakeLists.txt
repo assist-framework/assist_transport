@@ -16,7 +16,7 @@ file(GLOB_RECURSE CUDA_SOURCES
     "src/*.cu"
 )
 
-find_package(spdlog_header_only REQUIRED)
+#find_package(spdlog_header_only REQUIRED)
 find_package(tight_inclusion REQUIRED)
 find_package(CUDAToolkit REQUIRED)
 find_package(assist_core REQUIRED)
@@ -25,28 +25,24 @@ find_package(Sofa.Framework REQUIRED)
 find_package(Sofa.GL REQUIRED)
 find_package(Sofa.Component.Mass REQUIRED)
 # find_package(Sofa.Component.Collision.Detection.Algorithm REQUIRED)
-# find_package(Sofa.GUI REQUIRED)
+#find_package(SofaCUDA.Core REQUIRED)
+find_package(spdlog REQUIRED)
 
 # find_package(SofaCUDA REQUIRED)
 # find_package(SofaCUDA.Core REQUIRED)
 # Not pretty
 
-get_target_property(SOFA_CUDA_CORE_INCLUDE_DIRS SofaCUDA.Core INCLUDE_DIRECTORIES)
+#get_target_property(SOFA_CUDA_CORE_INCLUDE_DIRS SofaCUDA.Core INCLUDE_DIRECTORIES)
 
-add_colcon_cmake(${PROJECT_NAME}
-"
-set(SofaCUDA_FOUND TRUE)
-set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})
-set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})
-set(CMAKE_CUDA_HOST_COMPILER ${CMAKE_CUDA_HOST_COMPILER})
-set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})
+add_colcon_cmake(${PROJECT_NAME} "set(SofaCUDA_FOUND TRUE)")
+add_colcon_cmake(${PROJECT_NAME} "set(CMAKE_CUDA_COMPILER ${CMAKE_CUDA_COMPILER})")
+add_colcon_cmake(${PROJECT_NAME} "set(CMAKE_CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES})")
+add_colcon_cmake(${PROJECT_NAME} "set(CMAKE_CUDA_HOST_COMPILER ${CMAKE_CUDA_HOST_COMPILER})")
+add_colcon_cmake(${PROJECT_NAME} "set(CUDA_HOST_COMPILER ${CUDA_HOST_COMPILER})")
 
-include_directories("${SofaCUDA_SOURCE_DIR}/src")
-include_directories("${SofaCUDA.Core_SOURCE_DIR}/src")
-include_directories("${SOFA_CUDA_CORE_INCLUDE_DIRS}")
-
-
-")
+add_colcon_cmake(${PROJECT_NAME} "include_directories(\"${SofaCUDA_SOURCE_DIR}/src\")")
+add_colcon_cmake(${PROJECT_NAME} "include_directories(\"${SofaCUDA.Core_SOURCE_DIR}/src\")")
+add_colcon_cmake(${PROJECT_NAME} "include_directories(\"${CMAKE_BINARY_DIR}/include/SofaCUDA.Core/SofaCUDA.Core/\")")
 
 include_directories("${SofaCUDA_SOURCE_DIR}")
 include_directories("${CMAKE_BINARY_DIR}/include")
@@ -62,8 +58,9 @@ target_link_libraries(${PROJECT_NAME}
     # Sofa.SimpleApi
     # Sofa.Component.Collision.Detection.Algorithm
     # SofaCUDA
-    # SofaCUDA.Core
+#    SofaCUDA.Core
     CUDA::cublas
+    spdlog
 )
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp

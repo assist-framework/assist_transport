@@ -20,8 +20,11 @@ file(GLOB_RECURSE SOURCE_FILES
 find_package(assist_core REQUIRED)
 find_package(Sofa.SimpleApi REQUIRED)
 find_package(Sofa.Framework REQUIRED)
+find_package(spdlog REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES})
+
+add_colcon_cmake(${PROJECT_NAME} "list(APPEND CMAKE_PREFIX_PATH \"${CMAKE_BINARY_DIR}/_deps/spdlog-src/cmake/\")")
 
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
@@ -36,6 +39,7 @@ target_link_libraries(${PROJECT_NAME}
     assist_core
     Sofa.Framework
     Sofa.SimpleApi
+    spdlog
 )
 
 assist_create_autoload(${PROJECT_NAME} 
