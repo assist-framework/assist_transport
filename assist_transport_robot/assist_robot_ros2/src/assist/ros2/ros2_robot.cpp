@@ -3,7 +3,6 @@
 #include <geometry_msgs/msg/transform.hpp>
 #include <assist_robot_msgs/msg/transform_scaled.hpp>
 #include <sensor_msgs//msg/joint_state.hpp>
-#include <assist/core/factory/TypeConvFactory.h>
 #include <assist/ros2/Ros2Factory.h>
 
 namespace assist::ros2::transport

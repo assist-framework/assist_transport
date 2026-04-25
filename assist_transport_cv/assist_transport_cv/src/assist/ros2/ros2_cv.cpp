@@ -4,7 +4,6 @@
 #include <image_transport/image_transport.hpp>
 #include <sensor_msgs/msg/image.hpp>
 #include <assist/ros2/Ros2Transport.h>
-#include <assist/core/factory/TypeConvFactory.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/opencv/data/OpenCVImageData.h>
 #include <assist/ros2/Ros2Factory.h>

@@ -3,7 +3,6 @@
 #include <Eigen/Core>
 #include <assist_eigen_msgs/srv/eigen_xd.hpp>
 #include <image_transport/image_transport.hpp>
-#include <assist/core/factory/TypeConvFactory.h>
 #include <sensor_msgs/msg/image.hpp>
 
 

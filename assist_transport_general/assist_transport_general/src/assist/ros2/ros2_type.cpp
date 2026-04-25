@@ -18,7 +18,6 @@
 #include <assist/core/type/Vec.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/ros2/Ros2Transport.h>
-#include <assist/core/factory/TypeConvFactory.h>
 #include <assist/ros2/Ros2Factory.h>
 
 namespace assist::ros2::transport {
