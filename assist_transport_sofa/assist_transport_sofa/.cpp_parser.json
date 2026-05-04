@@ -7,6 +7,51 @@
                 "assist::ros2::transport::FactoryRos2": {
                     "RegisterClass": [
                         {
+                            "class": "Point",
+                            "namespace": "sofa::type::Vec3, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/Point\""
+                            ]
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "sofa::type",
+                            "params": [
+                                "\"sensor_msgs/msg/PointCloud\""
+                            ],
+                            "template": "sofa::type::Vec3"
+                        },
+                        {
+                            "class": "Pose",
+                            "namespace": "RigidDeriv3d, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/Pose_RigidDeriv3d\""
+                            ]
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "sofa::type",
+                            "params": [
+                                "\"geometry_msgs/msg/PoseArray\""
+                            ],
+                            "template": "RigidDeriv3d"
+                        },
+                        {
+                            "class": "Pose",
+                            "namespace": "RigidCoord3d, geometry_msgs::msg",
+                            "params": [
+                                "\"geometry_msgs/msg/Pose_RigidCoord3d\""
+                            ]
+                        },
+                        {
+                            "class": "vector",
+                            "namespace": "sofa::type",
+                            "params": [
+                                "\"geometry_msgs/msg/Pose_RigidCoord3d_Array\""
+                            ],
+                            "template": "RigidCoord3d"
+                        },
+                        {
                             "class": "UInt32MultiArray",
                             "namespace": "VecIndex,std_msgs::msg",
                             "params": [
@@ -16,7 +61,7 @@
                     ]
                 }
             },
-            "file_hash": "74cd94995fd20d46",
+            "file_hash": "c26c4f3b25eaab90",
             "include_path": "assist/ros2/ros2_sofa.cpp"
         },
         "src/initPlugin.cpp": {
