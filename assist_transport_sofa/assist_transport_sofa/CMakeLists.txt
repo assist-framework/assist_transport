@@ -17,9 +17,12 @@ file(GLOB_RECURSE SOURCE_FILES
     "src/*.cpp"
 )
 
+add_colcon_cmake(${PROJECT_NAME} "set(CMAKE_MODULE_PATH \\$\\{CMAKE_MODULE_PATH\\} ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake)")
+add_colcon_cmake(${PROJECT_NAME} "find_package(Eigen REQUIRED)")
+add_colcon_cmake(${PROJECT_NAME} "find_package(Sofa.SimpleApi REQUIRED)")
+add_colcon_cmake(${PROJECT_NAME} "find_package(Sofa.Framework REQUIRED)")
+
 find_package(assist_core REQUIRED)
-find_package(Sofa.SimpleApi REQUIRED)
-find_package(Sofa.Framework REQUIRED)
 find_package(spdlog REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${HEADER_FILES} ${SOURCE_FILES})
@@ -37,12 +40,13 @@ colcon_link_libraries(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME}
     assist_core
-    Sofa.Framework
-    Sofa.SimpleApi
     spdlog
+    Sofa.SimpleApi
+    Sofa.Framework
 )
 
 assist_create_autoload(${PROJECT_NAME} 
     assist_ros2plugin 
     assist_sofa
 )
+
