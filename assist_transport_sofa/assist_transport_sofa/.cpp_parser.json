@@ -1,5 +1,5 @@
 {
-    "dependencies": "assist_core;Sofa.Framework;Sofa.SimpleApi",
+    "dependencies": "assist_core;Sofa.Framework;Sofa.SimpleApi;spdlog",
     "module": "assist_transport_sofa",
     "sources": {
         "src/assist/ros2/ros2_sofa.cpp": {
