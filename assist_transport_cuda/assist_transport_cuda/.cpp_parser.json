@@ -1,5 +1,5 @@
 {
-    "dependencies": "assist_core;spdlog;Sofa.Framework;Sofa.GL;Sofa.Component.Mass",
+    "dependencies": "assist_core;spdlog;Sofa.Framework;Sofa.GL;Sofa.Component.Mass;SofaCUDA.Core",
     "module": "assist_transport_cuda",
     "sources": {
         "src/assist/ros2/ros2_cuda.cpp": {
