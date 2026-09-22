@@ -2,11 +2,9 @@ cmake_minimum_required(VERSION 3.10)
 project(assist_transport_sofa)
 
 set(CMAKE_CXX_STANDARD 17)
-add_compile_options(-Wall -Wextra -Wpedantic)
 
 include_directories(src/)
 
-set(CMAKE_CXX_FLAGS -Wl,--no-as-needed)
 
 file(GLOB_RECURSE HEADER_FILES
     "src/*.h"
