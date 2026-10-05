@@ -1,206 +1,438 @@
-#include <std_msgs/msg/int32.hpp>
-#include <std_msgs/msg/int32_multi_array.hpp>
-#include <std_msgs/msg/u_int32.hpp>
-#include <std_msgs/msg/u_int32_multi_array.hpp>
-#include <std_msgs/msg/float64.hpp>
-#include <std_msgs/msg/float64_multi_array.hpp>
-#include <std_msgs/msg/string.hpp>
-#include <std_msgs/msg/bool.hpp>
-#include <assist_transport_sofa_msgs/srv/int.hpp>
-#include <assist/ros2/Ros2Transport.h>
+#include <assist/ros2/Ros2Factory.h>
+#include <assist/ros2/Ros2ParameterConversion.h>
+
 #include <geometry_msgs/msg/point.hpp>
-#include <sensor_msgs/msg/point_cloud.hpp>
 #include <geometry_msgs/msg/pose.hpp>
 #include <geometry_msgs/msg/pose_array.hpp>
+#include <geometry_msgs/msg/twist.hpp>
+#include <sensor_msgs/msg/point_cloud.hpp>
+#include <std_msgs/msg/float64_multi_array.hpp>
+#include <std_msgs/msg/int32_multi_array.hpp>
+#include <std_msgs/msg/u_int64_multi_array.hpp>
 
-//#include <assist/sofa/fromRos2Data.h>
-#include <assist/core/ObjectFactory.h>
-#include <assist/core/type/RigidTypes.h>
-//#include <sofa/core/topology/BaseTopology.h>
-#include <assist/core/type/vector.h>
 #include <sofa/defaulttype/RigidTypes.h>
-#include <sofa/type/vector.h>
-#include <sofa/type/Vec.h>
 #include <sofa/type/Quat.h>
-#include <assist/ros2/Ros2Factory.h>
+#include <sofa/type/Vec.h>
+#include <sofa/type/vector.h>
 
-typedef sofa::type::vector< sofa::Index > VecIndex;
+#include <cstdint>
+#include <limits>
+#include <string>
+#include <vector>
 
 namespace assist::ros2::transport {
+namespace {
 
-//Vec3
-template<>
-void fromRos2(sofa::type::Vec3 & d, const geometry_msgs::msg::Point  & msg) {
-    d.clear();
-    d[0] = msg.x;
-    d[1] = msg.y;
-    d[2] = msg.z;
+using SofaVec3d = sofa::type::Vec<3, double>;
+using SofaVec6d = sofa::type::Vec<6, double>;
+using SofaRigidCoord3d = sofa::defaulttype::RigidCoord<3, double>;
+using SofaRigidDeriv3d = sofa::defaulttype::RigidDeriv<3, double>;
+using SofaIndexVector = sofa::type::vector<sofa::Index>;
+
+void fromPoint(SofaVec3d & target, const geometry_msgs::msg::Point & source)
+{
+    target[0] = source.x;
+    target[1] = source.y;
+    target[2] = source.z;
 }
 
-template<>
-void toRos2(const sofa::type::Vec3 & d, geometry_msgs::msg::Point  & msg) {
-    msg.set__x(d[0]).set__y(d[1]).set__z(d[2]);
+void toPoint(const SofaVec3d & source, geometry_msgs::msg::Point & target)
+{
+    target.x = source[0];
+    target.y = source[1];
+    target.z = source[2];
 }
 
-//Vec3 vectors
-template<>
-void fromRos2(sofa::type::vector<sofa::type::Vec3> & d, const sensor_msgs::msg::PointCloud & msg) {
-    d.resize(msg.points.size());
-    for (unsigned i = 0; i < msg.points.size(); i++)
-        d[i] = sofa::type::Vec3(msg.points[i].x, msg.points[i].y, msg.points[i].z) ;
-}
-
-template<>
-void toRos2(const sofa::type::vector<sofa::type::Vec3> & d, sensor_msgs::msg::PointCloud & msg) {
-    msg.points.clear();
-    for (unsigned i = 0; i < d.size(); i++)
-    {
-        sensor_msgs::msg::PointCloud::_points_type::value_type P;
-        P.set__x(d[i][0] ).set__y(d[i][1] ).set__z(d[i][2] );
-        msg.points.push_back(P);
+void fromPointCloud(
+    sofa::type::vector<SofaVec3d> & target,
+    const sensor_msgs::msg::PointCloud & source)
+{
+    target.resize(source.points.size());
+    for (std::size_t i = 0; i < source.points.size(); ++i) {
+        target[i][0] = source.points[i].x;
+        target[i][1] = source.points[i].y;
+        target[i][2] = source.points[i].z;
     }
 }
 
-//RigidDeriv
-typedef sofa::defaulttype::RigidDeriv<3,double> RigidDeriv3d;
-typedef core::Rigid<3,double> Rigid3dTypes;
-template<>
-void fromRos2(RigidDeriv3d & rigid, const geometry_msgs::msg::Pose & msg) {
-    //not sure about the orientation since msg.orientation is a quaternion and RigidDeriv orientation
-    //is a vec3, but it was handled like this previously
-    sofa::type::Vec3 center(msg.position.x, msg.position.y, msg.position.z);
-    sofa::type::Vec3 orientation(msg.orientation.x, msg.orientation.y, msg.orientation.z);
-    rigid.getVCenter() = center;
-    rigid.getVOrientation() = orientation;
-}
-
-template<>
-void toRos2(const RigidDeriv3d & d_sofa, geometry_msgs::msg::PoseArray & msg) {
-    Rigid3dTypes d_flow;
-
-    d_flow[0] = d_sofa[0];
-    d_flow[1] = d_sofa[1];
-    d_flow[2] = d_sofa[2];
-    d_flow[3] = d_sofa[3];
-    d_flow[4] = d_sofa[4];
-    d_flow[5] = d_sofa[5];
-
-    fromRos2(d_flow,msg);
-
-}
-
-//RigidDeriv vectors
-
-void fromRos2(sofa::type::vector<RigidDeriv3d> & d_sofa, const geometry_msgs::msg::PoseArray & msg) {
-    std::vector<Rigid3dTypes> d_flow;
-    fromRos2(d_flow,msg);
-
-    d_sofa.resize(d_flow.size());
-    for (unsigned i=0;i<d_flow.size();i++)
-    {
-        d_sofa[i][0] = d_flow[i][0];
-        d_sofa[i][1] = d_flow[i][1];
-        d_sofa[i][2] = d_flow[i][2];
-        d_sofa[i][3] = d_flow[i][3];
-        d_sofa[i][4] = d_flow[i][4];
-        d_sofa[i][5] = d_flow[i][5];
+void toPointCloud(
+    const sofa::type::vector<SofaVec3d> & source,
+    sensor_msgs::msg::PointCloud & target)
+{
+    target.points.resize(source.size());
+    for (std::size_t i = 0; i < source.size(); ++i) {
+        target.points[i].x = static_cast<float>(source[i][0]);
+        target.points[i].y = static_cast<float>(source[i][1]);
+        target.points[i].z = static_cast<float>(source[i][2]);
     }
 }
 
-template<>
-void toRos2(const sofa::type::vector<RigidDeriv3d> & d_sofa, geometry_msgs::msg::Pose & msg) {
-    std::vector<Rigid3dTypes> d_flow;
-
-    d_flow.resize(d_sofa.size());
-    for (unsigned i=0;i<d_sofa.size();i++)
-    {
-        d_flow[i][0] = d_sofa[i][0];
-        d_flow[i][1] = d_sofa[i][1];
-        d_flow[i][2] = d_sofa[i][2];
-        d_flow[i][3] = d_sofa[i][3];
-        d_flow[i][4] = d_sofa[i][4];
-        d_flow[i][5] = d_sofa[i][5];
-    }
-
-    fromRos2(d_flow,msg);
-
+void fromPose(SofaRigidCoord3d & target, const geometry_msgs::msg::Pose & source)
+{
+    target.getCenter() = SofaVec3d(source.position.x, source.position.y, source.position.z);
+    target.getOrientation() = sofa::type::Quat<double>(
+        source.orientation.x,
+        source.orientation.y,
+        source.orientation.z,
+        source.orientation.w);
 }
 
-//RigidCoord
-typedef sofa::defaulttype::RigidCoord<3,double> RigidCoord3d;
-template<>
-void fromRos2(RigidCoord3d & rigid, const geometry_msgs::msg::Pose & msg) {
-    sofa::type::Vec3 center(msg.position.x, msg.position.y, msg.position.z);
-    sofa::type::Quat<double> orientation(msg.orientation.x, msg.orientation.y, msg.orientation.z, msg.orientation.w);
-    rigid.getCenter() = center;
-    rigid.getOrientation() = orientation;
+void toPose(const SofaRigidCoord3d & source, geometry_msgs::msg::Pose & target)
+{
+    target.position.x = source.getCenter()[0];
+    target.position.y = source.getCenter()[1];
+    target.position.z = source.getCenter()[2];
+    target.orientation.x = source.getOrientation()[0];
+    target.orientation.y = source.getOrientation()[1];
+    target.orientation.z = source.getOrientation()[2];
+    target.orientation.w = source.getOrientation()[3];
 }
 
-template<>
-void toRos2(const RigidCoord3d & rigid, geometry_msgs::msg::Pose & msg) {
-    msg.position.set__x(rigid.getCenter().x());
-    msg.position.set__y(rigid.getCenter().y());
-    msg.position.set__z(rigid.getCenter().z());
-    msg.orientation.set__x(rigid.getOrientation()[0]);
-    msg.orientation.set__y(rigid.getOrientation()[1]);
-    msg.orientation.set__z(rigid.getOrientation()[2]);
-    msg.orientation.set__w(rigid.getOrientation()[3]);
-
-}
-
-//RigidCoord vectors
-
-template<>
-void fromRos2(sofa::type::vector<RigidCoord3d> & d, const geometry_msgs::msg::PoseArray & msg) {
-    d.clear();
-    for (unsigned i = 0; i < msg.poses.size(); i++) {
-        RigidCoord3d d_element ;
-        d_element.getCenter() = sofa::type::Vec3(msg.poses[i].position.x,msg.poses[i].position.y,msg.poses[i].position.z);
-        d_element.getOrientation() = sofa::type::Quat<double>(msg.poses[i].orientation.x, msg.poses[i].orientation.y,
-                                          msg.poses[i].orientation.z, msg.poses[i].orientation.w);
-
-        d.push_back(d_element);
+void fromPoseArray(
+    sofa::type::vector<SofaRigidCoord3d> & target,
+    const geometry_msgs::msg::PoseArray & source)
+{
+    target.resize(source.poses.size());
+    for (std::size_t i = 0; i < source.poses.size(); ++i) {
+        fromPose(target[i], source.poses[i]);
     }
 }
 
-template<>
-void toRos2(const sofa::type::vector<RigidCoord3d> & d, geometry_msgs::msg::PoseArray & msg) {
-    msg.poses.clear();
-    for (unsigned i = 0; i < d.size(); i++) {
-        geometry_msgs::msg::PoseArray::_poses_type::value_type P;
-        P.position.set__x(d[i][0]).set__y(d[i][1]).set__z(d[i][2]);
-        P.orientation.set__x(d[i][3]).set__y(d[i][4]).set__z(d[i][5]).set__w(d[i][6]);
-        msg.poses.push_back(P);
+void toPoseArray(
+    const sofa::type::vector<SofaRigidCoord3d> & source,
+    geometry_msgs::msg::PoseArray & target)
+{
+    target.poses.resize(source.size());
+    for (std::size_t i = 0; i < source.size(); ++i) {
+        toPose(source[i], target.poses[i]);
     }
-
 }
 
-//unisgned int vectors
-template<>
-void fromRos2(VecIndex & d, const std_msgs::msg::UInt32MultiArray & msg) {
-    d.resize(msg.data.size());
-    for (unsigned i = 0; i < msg.data.size(); i++)
-        d[i] = sofa::Index(msg.data.at(i));
+void fromTwist(SofaRigidDeriv3d & target, const geometry_msgs::msg::Twist & source)
+{
+    target.getVCenter()[0] = source.linear.x;
+    target.getVCenter()[1] = source.linear.y;
+    target.getVCenter()[2] = source.linear.z;
+    target.getVOrientation()[0] = source.angular.x;
+    target.getVOrientation()[1] = source.angular.y;
+    target.getVOrientation()[2] = source.angular.z;
 }
 
-template<>
-void toRos2(const VecIndex & d, std_msgs::msg::UInt32MultiArray & msg) {
-    msg.data.clear();
-    msg.data.resize(d.size());
-    for (unsigned i = 0; i < d.size(); i++)
-        msg.data.push_back(d[i]);
-
+void toTwist(const SofaRigidDeriv3d & source, geometry_msgs::msg::Twist & target)
+{
+    target.linear.x = source.getVCenter()[0];
+    target.linear.y = source.getVCenter()[1];
+    target.linear.z = source.getVCenter()[2];
+    target.angular.x = source.getVOrientation()[0];
+    target.angular.y = source.getVOrientation()[1];
+    target.angular.z = source.getVOrientation()[2];
 }
 
-int regClassSofaRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
-.add<sofa::type::Vec3, geometry_msgs::msg::Point>("geometry_msgs/msg/Point")
-.add<sofa::type::vector<sofa::type::Vec3>, sensor_msgs::msg::PointCloud>("sensor_msgs/msg/PointCloud")
-.add<RigidDeriv3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidDeriv3d")
-.add<sofa::type::vector<RigidDeriv3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/PoseArray")
-.add<RigidCoord3d, geometry_msgs::msg::Pose>("geometry_msgs/msg/Pose_RigidCoord3d")
-.add<sofa::type::vector<RigidCoord3d>, geometry_msgs::msg::PoseArray>("geometry_msgs/msg/Pose_RigidCoord3d_Array")
-.add<VecIndex,std_msgs::msg::UInt32MultiArray>("std_msgs::msg::UInt32MultiArray")
-
-;
+void fromFloat64Array(
+    sofa::type::vector<double> & target,
+    const std_msgs::msg::Float64MultiArray & source)
+{
+    target.assign(source.data.begin(), source.data.end());
 }
 
+void toFloat64Array(
+    const sofa::type::vector<double> & source,
+    std_msgs::msg::Float64MultiArray & target)
+{
+    target.data.assign(source.begin(), source.end());
+}
+
+void fromInt32Array(
+    sofa::type::vector<int> & target,
+    const std_msgs::msg::Int32MultiArray & source)
+{
+    target.assign(source.data.begin(), source.data.end());
+}
+
+void toInt32Array(
+    const sofa::type::vector<int> & source,
+    std_msgs::msg::Int32MultiArray & target)
+{
+    target.data.assign(source.begin(), source.end());
+}
+
+void fromIndexArray(
+    SofaIndexVector & target,
+    const std_msgs::msg::UInt64MultiArray & source)
+{
+    target.resize(source.data.size());
+    for (std::size_t i = 0; i < source.data.size(); ++i) {
+        target[i] = static_cast<sofa::Index>(source.data[i]);
+    }
+}
+
+void toIndexArray(
+    const SofaIndexVector & source,
+    std_msgs::msg::UInt64MultiArray & target)
+{
+    target.data.resize(source.size());
+    for (std::size_t i = 0; i < source.size(); ++i) {
+        target.data[i] = static_cast<std::uint64_t>(source[i]);
+    }
+}
+
+void fromVec6Array(SofaVec6d & target, const std_msgs::msg::Float64MultiArray & source)
+{
+    target.clear();
+    const std::size_t count = source.data.size() < 6 ? source.data.size() : 6;
+    for (std::size_t i = 0; i < count; ++i) {
+        target[i] = source.data[i];
+    }
+}
+
+void toVec6Array(const SofaVec6d & source, std_msgs::msg::Float64MultiArray & target)
+{
+    target.data.resize(6);
+    for (std::size_t i = 0; i < 6; ++i) {
+        target.data[i] = source[i];
+    }
+}
+
+bool toVec3Parameter(const SofaVec3d & source, rclcpp::ParameterValue & target, std::string &)
+{
+    target = rclcpp::ParameterValue(std::vector<double>{source[0], source[1], source[2]});
+    return true;
+}
+
+bool fromVec3Parameter(const rclcpp::ParameterValue & source, SofaVec3d & target, std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_DOUBLE_ARRAY>();
+        if (values.size() != 3) {
+            error = "SOFA Vec3d ROS2 parameter requires exactly 3 doubles";
+            return false;
+        }
+        for (std::size_t i = 0; i < 3; ++i) target[i] = values[i];
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toVec6Parameter(const SofaVec6d & source, rclcpp::ParameterValue & target, std::string &)
+{
+    std::vector<double> values(6);
+    for (std::size_t i = 0; i < 6; ++i) values[i] = source[i];
+    target = rclcpp::ParameterValue(values);
+    return true;
+}
+
+bool fromVec6Parameter(const rclcpp::ParameterValue & source, SofaVec6d & target, std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_DOUBLE_ARRAY>();
+        if (values.size() != 6) {
+            error = "SOFA Vec6d ROS2 parameter requires exactly 6 doubles";
+            return false;
+        }
+        for (std::size_t i = 0; i < 6; ++i) target[i] = values[i];
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toRigidParameter(const SofaRigidCoord3d & source, rclcpp::ParameterValue & target, std::string &)
+{
+    target = rclcpp::ParameterValue(std::vector<double>{
+        source.getCenter()[0], source.getCenter()[1], source.getCenter()[2],
+        source.getOrientation()[0], source.getOrientation()[1],
+        source.getOrientation()[2], source.getOrientation()[3]});
+    return true;
+}
+
+bool fromRigidParameter(const rclcpp::ParameterValue & source, SofaRigidCoord3d & target, std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_DOUBLE_ARRAY>();
+        if (values.size() != 7) {
+            error = "SOFA RigidCoord3d ROS2 parameter requires 7 doubles (xyz + quaternion xyzw)";
+            return false;
+        }
+        target.getCenter() = SofaVec3d(values[0], values[1], values[2]);
+        target.getOrientation() = sofa::type::Quat<double>(values[3], values[4], values[5], values[6]);
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toRigidDerivParameter(const SofaRigidDeriv3d & source, rclcpp::ParameterValue & target, std::string &)
+{
+    target = rclcpp::ParameterValue(std::vector<double>{
+        source.getVCenter()[0], source.getVCenter()[1], source.getVCenter()[2],
+        source.getVOrientation()[0], source.getVOrientation()[1], source.getVOrientation()[2]});
+    return true;
+}
+
+bool fromRigidDerivParameter(const rclcpp::ParameterValue & source, SofaRigidDeriv3d & target, std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_DOUBLE_ARRAY>();
+        if (values.size() != 6) {
+            error = "SOFA RigidDeriv3d ROS2 parameter requires 6 doubles (linear + angular)";
+            return false;
+        }
+        for (std::size_t i = 0; i < 3; ++i) {
+            target.getVCenter()[i] = values[i];
+            target.getVOrientation()[i] = values[i + 3];
+        }
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toSofaDoubleVectorParameter(
+    const sofa::type::vector<double> & source,
+    rclcpp::ParameterValue & target,
+    std::string &)
+{
+    target = rclcpp::ParameterValue(std::vector<double>(source.begin(), source.end()));
+    return true;
+}
+
+bool fromSofaDoubleVectorParameter(
+    const rclcpp::ParameterValue & source,
+    sofa::type::vector<double> & target,
+    std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_DOUBLE_ARRAY>();
+        target.assign(values.begin(), values.end());
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toSofaIntVectorParameter(
+    const sofa::type::vector<int> & source,
+    rclcpp::ParameterValue & target,
+    std::string &)
+{
+    std::vector<std::int64_t> values;
+    values.reserve(source.size());
+    for (const int value : source) values.push_back(static_cast<std::int64_t>(value));
+    target = rclcpp::ParameterValue(values);
+    return true;
+}
+
+bool fromSofaIntVectorParameter(
+    const rclcpp::ParameterValue & source,
+    sofa::type::vector<int> & target,
+    std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_INTEGER_ARRAY>();
+        target.clear();
+        target.reserve(values.size());
+        for (const std::int64_t value : values) {
+            if (value < std::numeric_limits<int>::lowest() || value > std::numeric_limits<int>::max()) {
+                error = "ROS2 integer parameter is outside the SOFA int range";
+                return false;
+            }
+            target.push_back(static_cast<int>(value));
+        }
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+bool toSofaIndexVectorParameter(
+    const SofaIndexVector & source,
+    rclcpp::ParameterValue & target,
+    std::string & error)
+{
+    std::vector<std::int64_t> values;
+    values.reserve(source.size());
+    for (const sofa::Index value : source) {
+        if (static_cast<std::uint64_t>(value) > static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max())) {
+            error = "SOFA Index exceeds the ROS2 signed integer parameter range";
+            return false;
+        }
+        values.push_back(static_cast<std::int64_t>(value));
+    }
+    target = rclcpp::ParameterValue(values);
+    return true;
+}
+
+bool fromSofaIndexVectorParameter(
+    const rclcpp::ParameterValue & source,
+    SofaIndexVector & target,
+    std::string & error)
+{
+    try {
+        const auto & values = source.get<rclcpp::ParameterType::PARAMETER_INTEGER_ARRAY>();
+        target.clear();
+        target.reserve(values.size());
+        for (const std::int64_t value : values) {
+            if (value < 0 || static_cast<std::uint64_t>(value) > static_cast<std::uint64_t>(std::numeric_limits<sofa::Index>::max())) {
+                error = "ROS2 integer parameter is outside the SOFA Index range";
+                return false;
+            }
+            target.push_back(static_cast<sofa::Index>(value));
+        }
+        return true;
+    } catch (const std::exception & ex) {
+        error = ex.what();
+        return false;
+    }
+}
+
+} // namespace
+
+int regClassSofaRos2 = []() {
+    FactoryRos2::RegisterClass registration;
+
+    registration
+        .add_publisher<SofaVec3d, geometry_msgs::msg::Point>(&toPoint)
+        .add_suscriber<SofaVec3d, geometry_msgs::msg::Point>(&fromPoint)
+        .add_publisher<sofa::type::vector<SofaVec3d>, sensor_msgs::msg::PointCloud>(&toPointCloud)
+        .add_suscriber<sofa::type::vector<SofaVec3d>, sensor_msgs::msg::PointCloud>(&fromPointCloud)
+        .add_publisher<SofaRigidCoord3d, geometry_msgs::msg::Pose>(&toPose)
+        .add_suscriber<SofaRigidCoord3d, geometry_msgs::msg::Pose>(&fromPose)
+        .add_publisher<sofa::type::vector<SofaRigidCoord3d>, geometry_msgs::msg::PoseArray>(&toPoseArray)
+        .add_suscriber<sofa::type::vector<SofaRigidCoord3d>, geometry_msgs::msg::PoseArray>(&fromPoseArray)
+        .add_publisher<SofaRigidDeriv3d, geometry_msgs::msg::Twist>(&toTwist)
+        .add_suscriber<SofaRigidDeriv3d, geometry_msgs::msg::Twist>(&fromTwist)
+        .add_publisher<sofa::type::vector<double>, std_msgs::msg::Float64MultiArray>(&toFloat64Array)
+        .add_suscriber<sofa::type::vector<double>, std_msgs::msg::Float64MultiArray>(&fromFloat64Array)
+        .add_publisher<sofa::type::vector<int>, std_msgs::msg::Int32MultiArray>(&toInt32Array)
+        .add_suscriber<sofa::type::vector<int>, std_msgs::msg::Int32MultiArray>(&fromInt32Array)
+        .add_publisher<SofaIndexVector, std_msgs::msg::UInt64MultiArray>(&toIndexArray)
+        .add_suscriber<SofaIndexVector, std_msgs::msg::UInt64MultiArray>(&fromIndexArray)
+        .add_publisher<SofaVec6d, std_msgs::msg::Float64MultiArray>(&toVec6Array)
+        .add_suscriber<SofaVec6d, std_msgs::msg::Float64MultiArray>(&fromVec6Array);
+
+    return 0;
+}();
+
+int regClassSofaRos2Parameters = []() {
+    auto & registry = Ros2ParameterConversions::instance();
+    registry.registerConversion<SofaVec3d>(&toVec3Parameter, &fromVec3Parameter);
+    registry.registerConversion<SofaVec6d>(&toVec6Parameter, &fromVec6Parameter);
+    registry.registerConversion<SofaRigidCoord3d>(&toRigidParameter, &fromRigidParameter);
+    registry.registerConversion<SofaRigidDeriv3d>(&toRigidDerivParameter, &fromRigidDerivParameter);
+    registry.registerConversion<sofa::type::vector<double>>(
+        &toSofaDoubleVectorParameter, &fromSofaDoubleVectorParameter);
+    registry.registerConversion<sofa::type::vector<int>>(
+        &toSofaIntVectorParameter, &fromSofaIntVectorParameter);
+    registry.registerConversion<SofaIndexVector>(
+        &toSofaIndexVectorParameter, &fromSofaIndexVectorParameter);
+    return 0;
+}();
+
+} // namespace assist::ros2::transport
