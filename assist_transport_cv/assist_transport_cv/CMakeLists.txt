@@ -30,7 +30,9 @@ colcon_link_libraries(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME} assist_core assist_cv)
             
-assist_create_autoload(${PROJECT_NAME}  
-    assist_ros2plugin
-    assist_cv
-)
+assist_create_plugin(${PROJECT_NAME}
+    persistence [[silent]]
+    auto-load [[
+assist_ros2plugin
+assist_cv
+]])
