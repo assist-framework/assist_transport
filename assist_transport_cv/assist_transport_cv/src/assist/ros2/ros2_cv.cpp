@@ -113,28 +113,21 @@ void toRos2(const assist::image::BufferImageData &img, sensor_msgs::msg::Image &
 
     msg.width=static_cast<unsigned int>(img.width());
     msg.height=static_cast<unsigned int>(img.height());
-    msg.step=static_cast<unsigned int>(img.width()*img.channels());
+    msg.step=static_cast<unsigned int>(img.width()*img.channels()*img.depth());
+    msg.data=img.dataVector();
 
-//    std::vector<unsigned char> tabmsg;
-//    const char* cstr = reinterpret_cast<const char*>(img.data());
-//    std::cout<<img.width()*img.channels()*img.height() << std::endl;
-//    for (size_t i=0; i<img.width()*img.channels()*img.height();i++)
-
-//    {
-        //value = std::strtoul(str, nullptr, 10); // base 10
-//        tabmsg.push_back(cstr[i]);
-//    }
-    msg.data=img.dataVector(); //conversion d'un vec en unsigned int* je sais pas si ca passe
-    //msg.data=img.data();
-
-    if (img.channels()==3){
-        msg.encoding="rgb8";
-        //msg.encoding="brg8";
-
-    }
-    if (img.channels()==1){
+    if (img.pixelType()==assist::image::PixelType::Float32 && img.channels()==1)
+        msg.encoding="32FC1";
+    else if (img.pixelType()==assist::image::PixelType::UInt16 && img.channels()==1)
+        msg.encoding="mono16";
+    else if (img.pixelType()==assist::image::PixelType::UInt8 && img.channels()==1)
         msg.encoding="mono8";
-    }
+    else if (img.pixelType()==assist::image::PixelType::UInt8 && img.channels()==3)
+        msg.encoding="rgb8";
+    else if (img.pixelType()==assist::image::PixelType::UInt8 && img.channels()==4)
+        msg.encoding="rgba8";
+    else
+        msg.encoding.clear();
 }
 
 
