@@ -29,7 +29,7 @@ void fromRos2(assist::opencv::OpenCVImageData &img, const sensor_msgs::msg::Imag
         std::cerr << "cv_bridge exception: " << e.what() << std::endl;
         std::cout << cv_ptr << std::endl;
     }
-    if (not(msg.encoding.empty())){
+    if (!msg.encoding.empty()){
         img.asCVMat() = cv_ptr->image;
     }
 }

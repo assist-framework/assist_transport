@@ -16,6 +16,9 @@
 #include <utility>
 #include <vector>
 
+// SOFA headers can expose the Win32 RegisterClass macro.
+#undef RegisterClass
+
 namespace assist::ros2::transport {
 namespace {
 
@@ -141,8 +144,7 @@ bool fromTripleVectorParameter(
 } // namespace
 
 int regClassSofaFloatRos2 = []() {
-    FactoryRos2::RegisterClass registration;
-    registration
+    FactoryRos2::RegisterClass()
         .add_publisher<SofaVec3f, geometry_msgs::msg::Point>(&toPoint)
         .add_suscriber<SofaVec3f, geometry_msgs::msg::Point>(&fromPoint)
         .add_publisher<SofaVector<SofaVec3f>, sensor_msgs::msg::PointCloud>(&toPointCloud)
