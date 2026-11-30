@@ -27,6 +27,8 @@ target_link_libraries(${PROJECT_NAME}
 colcon_link_libraries(${PROJECT_NAME}
     rclcpp
     std_msgs
+    sensor_msgs
+    trajectory_msgs
     image_transport
     geometry_msgs
     assist_ros2plugin
