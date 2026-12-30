@@ -49,4 +49,3 @@ assist_create_plugin(${PROJECT_NAME}
 assist_ros2plugin
 assist_sofa
 ]])
-

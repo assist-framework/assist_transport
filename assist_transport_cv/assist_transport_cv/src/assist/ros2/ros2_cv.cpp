@@ -3,6 +3,7 @@
 #include <cv_bridge/cv_bridge.hpp>
 #include <image_transport/image_transport.hpp>
 #include <sensor_msgs/msg/image.hpp>
+#include <sensor_msgs/msg/compressed_image.hpp>
 #include <assist/ros2/Ros2Transport.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/opencv/data/OpenCVImageData.h>
@@ -62,6 +63,39 @@ void toRos2(const assist::opencv::OpenCVImageData &img, sensor_msgs::msg::Image 
         cv_bridge::CvImage img_bridge = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", imgRGB);
 
         img_bridge.toImageMsg(msg);
+    }
+}
+
+template<>
+void fromRos2(assist::opencv::OpenCVImageData &img, const sensor_msgs::msg::CompressedImage &msg)
+{
+    try {
+        const auto decoded = cv_bridge::toCvCopy(msg);
+        if (decoded) img.asCVMat() = decoded->image;
+    } catch (const cv_bridge::Exception &error) {
+        std::cerr << "Cannot decode ROS2 CompressedImage: " << error.what() << std::endl;
+    }
+}
+
+template<>
+void toRos2(const assist::opencv::OpenCVImageData &img, sensor_msgs::msg::CompressedImage &msg)
+{
+    if (img.empty()) return;
+    const cv::Mat image = img.asCVMat();
+    std::string encoding;
+    if (image.type() == CV_8UC1) encoding = "mono8";
+    else if (image.type() == CV_8UC3) encoding = "bgr8";
+    else if (image.type() == CV_8UC4) encoding = "bgra8";
+    else if (image.type() == CV_16UC1) encoding = "mono16";
+    else {
+        std::cerr << "Cannot encode unsupported image type as ROS2 CompressedImage" << std::endl;
+        return;
+    }
+    try {
+        const cv_bridge::CvImage encoded(std_msgs::msg::Header(), encoding, image);
+        encoded.toCompressedImageMsg(msg);
+    } catch (const cv_bridge::Exception &error) {
+        std::cerr << "Cannot encode ROS2 CompressedImage: " << error.what() << std::endl;
     }
 }
 
@@ -134,6 +168,8 @@ void toRos2(const assist::image::BufferImageData &img, sensor_msgs::msg::Image &
 
 int regClassCVRos2 = assist::ros2::transport::FactoryRos2::RegisterClass()
 .add<assist::opencv::OpenCVImageData, sensor_msgs::msg::Image>("sensor_msgs/msg/Image")
+.add_publisher<assist::opencv::OpenCVImageData, sensor_msgs::msg::CompressedImage>(&toRos2<assist::opencv::OpenCVImageData,sensor_msgs::msg::CompressedImage>,"sensor_msgs::msg::CompressedImage_<std::allocator<void>>")
+.add_suscriber<assist::opencv::OpenCVImageData, sensor_msgs::msg::CompressedImage>(&fromRos2<assist::opencv::OpenCVImageData,sensor_msgs::msg::CompressedImage>,"sensor_msgs::msg::CompressedImage_<std::allocator<void>>")
 .add<assist::image::ProjectionMatrixData, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo")
 .add<Vec2u, sensor_msgs::msg::CameraInfo>("sensor_msgs/msg/CameraInfo")
 .add<assist::image::BufferImageData, sensor_msgs::msg::Image>("sensor_msgs/msg/Image");

@@ -3,7 +3,7 @@ project(assist_transport_general_msgs)
 set(CMAKE_CXX_STANDARD 17)
 
 
-file(GLOB_RECURSE MESSAGE_FILES
+file(GLOB_RECURSE MESSAGE_FILES CONFIGURE_DEPENDS
     "*.msg"
     "*.srv"
 )

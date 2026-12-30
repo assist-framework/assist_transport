@@ -101,6 +101,36 @@ static void toPointCloud(const std::vector<Vec3d> & source, sensor_msgs::msg::Po
     }
 }
 
+static void fromPointPoseArray(std::vector<Vec3d> & target, const geometry_msgs::msg::PoseArray & source)
+{
+    target.resize(source.poses.size());
+    for (std::size_t i = 0; i < source.poses.size(); ++i) {
+        const auto & position = source.poses[i].position;
+        target[i] = Vec3d(position.x, position.y, position.z);
+    }
+}
+
+static void toPointPoseArray(const std::vector<Vec3d> & source, geometry_msgs::msg::PoseArray & target)
+{
+    target.poses.clear();
+    target.poses.reserve(source.size());
+    for (const auto & value : source) {
+        geometry_msgs::msg::Pose pose;
+        pose.position.set__x(value[0]).set__y(value[1]).set__z(value[2]);
+        pose.orientation.set__x(0.0).set__y(0.0).set__z(0.0).set__w(1.0);
+        target.poses.push_back(pose);
+    }
+}
+
+// The historical RosSphereArray publisher sent one ROI sphere.  The archived
+// custom message is not part of the current ROS interface set, so preserve
+// all four values in a standard message with the explicit layout
+// [center_x, center_y, center_z, radius].
+static void toRoiSphereArray(const Vec4d & source, std_msgs::msg::Float64MultiArray & target)
+{
+    target.data = {source[0], source[1], source[2], source[3]};
+}
+
 static void fromVec2iArray(std::vector<Vec2i> & target, const std_msgs::msg::Int32MultiArray & source)
 {
     if ((source.data.size() % 2) != 0) {
@@ -148,9 +178,17 @@ int regClassNumericVectorRos2 = []() {
 int regClassStructuredVectorRos2 = FactoryRos2::RegisterClass()
     .add_publisher<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>(&toPointCloud)
     .add_suscriber<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>(&fromPointCloud)
+    .add_publisher<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>(&toPointCloud, "sensor_msgs/msg/PointCloud")
+    .add_suscriber<std::vector<Vec3d>, sensor_msgs::msg::PointCloud>(&fromPointCloud, "sensor_msgs/msg/PointCloud")
+    .add_publisher<std::vector<Vec3d>, geometry_msgs::msg::PoseArray>(&toPointPoseArray)
+    .add_suscriber<std::vector<Vec3d>, geometry_msgs::msg::PoseArray>(&fromPointPoseArray)
     .add_publisher<std::vector<Vec2i>, std_msgs::msg::Int32MultiArray>(&toVec2iArray)
     .add_suscriber<std::vector<Vec2i>, std_msgs::msg::Int32MultiArray>(&fromVec2iArray)
     .add_publisher<std::vector<Rigid>, geometry_msgs::msg::PoseArray>(&toRigidArray)
     .add_suscriber<std::vector<Rigid>, geometry_msgs::msg::PoseArray>(&fromRigidArray);
+
+int regClassRoiSphereRos2 = FactoryRos2::RegisterClass()
+    .add_publisher<Vec4d, std_msgs::msg::Float64MultiArray>(
+        &toRoiSphereArray, "std_msgs/msg/Float64MultiArray");
 
 } // namespace assist::ros2::transport

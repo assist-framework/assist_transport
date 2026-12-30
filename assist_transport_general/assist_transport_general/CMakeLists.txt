@@ -16,6 +16,7 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 find_package(assist_core REQUIRED)
+find_package(assist_robot REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} )
 
@@ -29,7 +30,7 @@ colcon_link_libraries(${PROJECT_NAME}
     assist_transport_general_msgs
 )
 
-target_link_libraries(${PROJECT_NAME} assist_core)
+target_link_libraries(${PROJECT_NAME} assist_core assist_robot)
 
 assist_create_plugin(${PROJECT_NAME}
     persistence [[silent]]

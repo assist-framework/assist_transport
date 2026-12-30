@@ -72,6 +72,9 @@ int regClassBasicTypesRos2 = []() {
     FactoryRos2::RegisterClass registration;
 
     registration = registerDataMessage<bool, std_msgs::msg::Bool>(registration);
+    registration = registration
+        .add_publisher<bool, std_msgs::msg::Bool>(&toDataMessage<bool, std_msgs::msg::Bool>, "std_msgs/msg/Bool")
+        .add_suscriber<bool, std_msgs::msg::Bool>(&fromDataMessage<bool, std_msgs::msg::Bool>, "std_msgs/msg/Bool");
     registration = registerDataMessage<int, std_msgs::msg::Int32>(registration);
     registration = registerDataMessage<unsigned int, std_msgs::msg::UInt32>(registration);
 

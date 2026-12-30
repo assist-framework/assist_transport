@@ -4,7 +4,9 @@
 #include <geometry_msgs/msg/point.hpp>
 #include <geometry_msgs/msg/pose.hpp>
 #include <geometry_msgs/msg/pose_array.hpp>
+#include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist.hpp>
+#include <sensor_msgs/msg/joint_state.hpp>
 #include <sensor_msgs/msg/point_cloud.hpp>
 #include <std_msgs/msg/float64_multi_array.hpp>
 #include <std_msgs/msg/int32_multi_array.hpp>
@@ -91,6 +93,16 @@ void toPose(const SofaRigidCoord3d & source, geometry_msgs::msg::Pose & target)
     target.orientation.w = source.getOrientation()[3];
 }
 
+void fromPoseStamped(SofaRigidCoord3d & target, const geometry_msgs::msg::PoseStamped & source)
+{
+    fromPose(target, source.pose);
+}
+
+void toPoseStamped(const SofaRigidCoord3d & source, geometry_msgs::msg::PoseStamped & target)
+{
+    toPose(source, target.pose);
+}
+
 void fromPoseArray(
     sofa::type::vector<SofaRigidCoord3d> & target,
     const geometry_msgs::msg::PoseArray & source)
@@ -131,6 +143,26 @@ void toTwist(const SofaRigidDeriv3d & source, geometry_msgs::msg::Twist & target
     target.angular.z = source.getVOrientation()[2];
 }
 
+void fromTwistVector(SofaVec6d & target, const geometry_msgs::msg::Twist & source)
+{
+    target[0] = source.linear.x;
+    target[1] = source.linear.y;
+    target[2] = source.linear.z;
+    target[3] = source.angular.x;
+    target[4] = source.angular.y;
+    target[5] = source.angular.z;
+}
+
+void toTwistVector(const SofaVec6d & source, geometry_msgs::msg::Twist & target)
+{
+    target.linear.x = source[0];
+    target.linear.y = source[1];
+    target.linear.z = source[2];
+    target.angular.x = source[3];
+    target.angular.y = source[4];
+    target.angular.z = source[5];
+}
+
 void fromFloat64Array(
     sofa::type::vector<double> & target,
     const std_msgs::msg::Float64MultiArray & source)
@@ -143,6 +175,38 @@ void toFloat64Array(
     std_msgs::msg::Float64MultiArray & target)
 {
     target.data.assign(source.begin(), source.end());
+}
+
+void fromJointState(
+    sofa::type::vector<double> & target,
+    const sensor_msgs::msg::JointState & source)
+{
+    target.assign(source.velocity.begin(), source.velocity.end());
+}
+
+void toJointState(
+    const sofa::type::vector<double> & source,
+    sensor_msgs::msg::JointState & target)
+{
+    target.velocity.assign(source.begin(), source.end());
+}
+
+void fromJointStateArray(
+    sofa::type::vector<sofa::type::vector<double>> & target,
+    const sensor_msgs::msg::JointState & source)
+{
+    target.resize(1);
+    target.front().assign(source.velocity.begin(), source.velocity.end());
+}
+
+void toJointStateArray(
+    const sofa::type::vector<sofa::type::vector<double>> & source,
+    sensor_msgs::msg::JointState & target)
+{
+    target.velocity.clear();
+    if (!source.empty()) {
+        target.velocity.assign(source.front().begin(), source.front().end());
+    }
 }
 
 void fromInt32Array(
@@ -405,12 +469,20 @@ int regClassSofaRos2 = []() {
         .add_suscriber<sofa::type::vector<SofaVec3d>, sensor_msgs::msg::PointCloud>(&fromPointCloud)
         .add_publisher<SofaRigidCoord3d, geometry_msgs::msg::Pose>(&toPose)
         .add_suscriber<SofaRigidCoord3d, geometry_msgs::msg::Pose>(&fromPose)
+        .add_publisher<SofaRigidCoord3d, geometry_msgs::msg::PoseStamped>(&toPoseStamped)
+        .add_suscriber<SofaRigidCoord3d, geometry_msgs::msg::PoseStamped>(&fromPoseStamped)
         .add_publisher<sofa::type::vector<SofaRigidCoord3d>, geometry_msgs::msg::PoseArray>(&toPoseArray)
         .add_suscriber<sofa::type::vector<SofaRigidCoord3d>, geometry_msgs::msg::PoseArray>(&fromPoseArray)
         .add_publisher<SofaRigidDeriv3d, geometry_msgs::msg::Twist>(&toTwist)
         .add_suscriber<SofaRigidDeriv3d, geometry_msgs::msg::Twist>(&fromTwist)
+        .add_publisher<SofaVec6d, geometry_msgs::msg::Twist>(&toTwistVector)
+        .add_suscriber<SofaVec6d, geometry_msgs::msg::Twist>(&fromTwistVector)
         .add_publisher<sofa::type::vector<double>, std_msgs::msg::Float64MultiArray>(&toFloat64Array)
         .add_suscriber<sofa::type::vector<double>, std_msgs::msg::Float64MultiArray>(&fromFloat64Array)
+        .add_publisher<sofa::type::vector<double>, sensor_msgs::msg::JointState>(&toJointState)
+        .add_suscriber<sofa::type::vector<double>, sensor_msgs::msg::JointState>(&fromJointState)
+        .add_publisher<sofa::type::vector<sofa::type::vector<double>>, sensor_msgs::msg::JointState>(&toJointStateArray)
+        .add_suscriber<sofa::type::vector<sofa::type::vector<double>>, sensor_msgs::msg::JointState>(&fromJointStateArray)
         .add_publisher<sofa::type::vector<int>, std_msgs::msg::Int32MultiArray>(&toInt32Array)
         .add_suscriber<sofa::type::vector<int>, std_msgs::msg::Int32MultiArray>(&fromInt32Array)
         .add_publisher<SofaIndexVector, std_msgs::msg::UInt64MultiArray>(&toIndexArray)
