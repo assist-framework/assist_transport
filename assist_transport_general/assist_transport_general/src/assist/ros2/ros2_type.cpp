@@ -80,6 +80,13 @@ static void toPoseServiceResponse(
     toPose(source, target.pose);
 }
 
+static void fromPoseServiceResponse(
+    Rigid3dTypes & target,
+    const assist_transport_general_msgs::srv::Pose::Response & source)
+{
+    fromPose(target, source.pose);
+}
+
 static void fromPoseStamped(Rigid3dTypes & target, const geometry_msgs::msg::PoseStamped & source)
 {
     fromPose(target, source.pose);
@@ -306,7 +313,9 @@ int regClassGeometryTypesRos2 = FactoryRos2::RegisterClass()
 
 int regClassPoseServiceRos2 = FactoryRos2::RegisterClass()
     .add_service_server<Rigid3dTypes, assist_transport_general_msgs::srv::Pose>(
-        &toPoseServiceResponse);
+        &toPoseServiceResponse)
+    .add_service_client<Rigid3dTypes, assist_transport_general_msgs::srv::Pose>(
+        &fromPoseServiceResponse);
 
 int regClassJointTypesRos2 = FactoryRos2::RegisterClass()
     .add_publisher<Vec<6, double>, sensor_msgs::msg::JointState>(&toJointState)
